@@ -1,0 +1,3344 @@
+{
+  "description": "Responde las preguntas de decisión P1-P5 del caso. Filtros: fecha, ruta y clima. Datos: capa bi del data warehouse (sin datos personales).",
+  "archived": false,
+  "collection_position": null,
+  "dashcards": [
+    {
+      "size_x": 5,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "vuelos",
+            "field_ref": [
+              "field",
+              "vuelos",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "base_type": "type/BigInteger",
+            "effective_type": "type/BigInteger",
+            "name": "vuelos",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 1649.0,
+                  "q1": 1649.0,
+                  "q3": 1649.0,
+                  "max": 1649.0,
+                  "sd": null,
+                  "avg": 1649.0
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "Vuelos programados",
+        "last_used_at": "2026-12-04T04:32:52.29672Z",
+        "type": "question",
+        "query_average_duration": 49,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.29672Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT SUM(cantidad_vuelos) AS vuelos FROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]",
+            "template-tags": {
+              "fecha": {
+                "id": "kpi_vuelos_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "kpi_vuelos_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "kpi_vuelos_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 72,
+        "parameter_mappings": [],
+        "display": "scalar",
+        "entity_id": "TOvibSqL1d38kAo4Yui2C",
+        "collection_preview": true,
+        "visualization_settings": {
+          "scalar.field": "vuelos"
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.29672Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 0,
+      "id": 77,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 72,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 72,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 72,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 72,
+      "entity_id": "4D3oXuJoB60erFG7P_p-f",
+      "visualization_settings": {},
+      "size_y": 3,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 0
+    },
+    {
+      "size_x": 5,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "puntualidad_pct",
+            "field_ref": [
+              "field",
+              "puntualidad_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "puntualidad_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 54.7,
+                  "q1": 54.7,
+                  "q3": 54.7,
+                  "max": 54.7,
+                  "sd": null,
+                  "avg": 54.7
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "Puntualidad (salida ≤ 15 min)",
+        "last_used_at": "2026-12-04T04:32:52.34404Z",
+        "type": "question",
+        "query_average_duration": 35,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.34404Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT ROUND(100.0 * SUM(vuelos_puntuales) / NULLIF(SUM(vuelos_operados), 0), 1) AS puntualidad_pct FROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]",
+            "template-tags": {
+              "fecha": {
+                "id": "kpi_puntualidad_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "kpi_puntualidad_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "kpi_puntualidad_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 73,
+        "parameter_mappings": [],
+        "display": "scalar",
+        "entity_id": "53AwuH8HoS_ozxQgnI9UE",
+        "collection_preview": true,
+        "visualization_settings": {
+          "column_settings": {
+            "[\"name\",\"puntualidad_pct\"]": {
+              "suffix": " %"
+            }
+          }
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.34404Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 5,
+      "id": 78,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 73,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 73,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 73,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 73,
+      "entity_id": "pjiEKfTdjqNXcfPRg3wTz",
+      "visualization_settings": {},
+      "size_y": 3,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 0
+    },
+    {
+      "size_x": 5,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "ocupacion_pct",
+            "field_ref": [
+              "field",
+              "ocupacion_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "ocupacion_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 74.0,
+                  "q1": 74.0,
+                  "q3": 74.0,
+                  "max": 74.0,
+                  "sd": null,
+                  "avg": 74.0
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "Ocupación (pasajeros / asientos)",
+        "last_used_at": "2026-12-04T04:32:52.391199Z",
+        "type": "question",
+        "query_average_duration": 30,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.391199Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT ROUND(100.0 * SUM(pasajeros) / NULLIF(SUM(asientos_ofertados), 0), 1) AS ocupacion_pct FROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]",
+            "template-tags": {
+              "fecha": {
+                "id": "kpi_ocupacion_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "kpi_ocupacion_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "kpi_ocupacion_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 74,
+        "parameter_mappings": [],
+        "display": "scalar",
+        "entity_id": "5755X9DzRLTYP6Bq4C0n9",
+        "collection_preview": true,
+        "visualization_settings": {
+          "column_settings": {
+            "[\"name\",\"ocupacion_pct\"]": {
+              "suffix": " %"
+            }
+          }
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.391199Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 10,
+      "id": 79,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 74,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 74,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 74,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 74,
+      "entity_id": "-CXey-0rAS2V_RQhZUfRO",
+      "visualization_settings": {},
+      "size_y": 3,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 0
+    },
+    {
+      "size_x": 4,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "cancelacion_pct",
+            "field_ref": [
+              "field",
+              "cancelacion_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "cancelacion_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 1.39,
+                  "q1": 1.39,
+                  "q3": 1.39,
+                  "max": 1.39,
+                  "sd": null,
+                  "avg": 1.39
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "Cancelación",
+        "last_used_at": "2026-12-04T04:32:52.4388Z",
+        "type": "question",
+        "query_average_duration": 29,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.4388Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT ROUND(100.0 * SUM(vuelos_cancelados) / NULLIF(SUM(cantidad_vuelos), 0), 2) AS cancelacion_pct FROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]",
+            "template-tags": {
+              "fecha": {
+                "id": "kpi_cancelacion_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "kpi_cancelacion_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "kpi_cancelacion_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 75,
+        "parameter_mappings": [],
+        "display": "scalar",
+        "entity_id": "O84v-LMFOCX06OkneUpxu",
+        "collection_preview": true,
+        "visualization_settings": {
+          "column_settings": {
+            "[\"name\",\"cancelacion_pct\"]": {
+              "suffix": " %"
+            }
+          }
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.4388Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 15,
+      "id": 80,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 75,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 75,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 75,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 75,
+      "entity_id": "OjAM6wFzDJ3QkxI3tRARP",
+      "visualization_settings": {},
+      "size_y": 3,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 0
+    },
+    {
+      "size_x": 5,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "ingresos_usd",
+            "field_ref": [
+              "field",
+              "ingresos_usd",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "ingresos_usd",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 4977698.35,
+                  "q1": 4977698.35,
+                  "q3": 4977698.35,
+                  "max": 4977698.35,
+                  "sd": null,
+                  "avg": 4977698.35
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "Ingresos (USD)",
+        "last_used_at": "2026-12-04T04:32:52.495693Z",
+        "type": "question",
+        "query_average_duration": 31,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.495693Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT SUM(ingresos_usd) AS ingresos_usd FROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]",
+            "template-tags": {
+              "fecha": {
+                "id": "kpi_ingresos_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "kpi_ingresos_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "kpi_ingresos_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 76,
+        "parameter_mappings": [],
+        "display": "scalar",
+        "entity_id": "ogf0uQyOLNB4GrY2Spta2",
+        "collection_preview": true,
+        "visualization_settings": {
+          "column_settings": {
+            "[\"name\",\"ingresos_usd\"]": {
+              "prefix": "$",
+              "decimals": 0
+            }
+          }
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.495693Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 19,
+      "id": 81,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 76,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 76,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 76,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 76,
+      "entity_id": "WJdmKZPwTTizmgprWzWMS",
+      "visualization_settings": {},
+      "size_y": 3,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 0
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "ruta",
+            "field_ref": [
+              "field",
+              "ruta",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "ruta",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 9.0
+                }
+              }
+            }
+          },
+          {
+            "display_name": "retraso_promedio_min",
+            "field_ref": [
+              "field",
+              "retraso_promedio_min",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "retraso_promedio_min",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 12.6,
+                  "q1": 17.4,
+                  "q3": 21.3,
+                  "max": 27.5,
+                  "sd": 4.108378972025071,
+                  "avg": 19.69
+                }
+              }
+            }
+          },
+          {
+            "display_name": "puntualidad_pct",
+            "field_ref": [
+              "field",
+              "puntualidad_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "puntualidad_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 35.7,
+                  "q1": 48.4,
+                  "q3": 64.7,
+                  "max": 79.8,
+                  "sd": 13.026656431248112,
+                  "avg": 57.36
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P1. Retraso promedio y puntualidad por ruta",
+        "last_used_at": "2026-12-04T04:32:52.546766Z",
+        "type": "question",
+        "query_average_duration": 29,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.546766Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT ruta,\n       ROUND(SUM(retraso_minutos)::numeric / NULLIF(SUM(vuelos_operados), 0), 1) AS retraso_promedio_min,\n       ROUND(100.0 * SUM(vuelos_puntuales) / NULLIF(SUM(vuelos_operados), 0), 1) AS puntualidad_pct\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY ruta ORDER BY retraso_promedio_min DESC",
+            "template-tags": {
+              "fecha": {
+                "id": "ruta_retraso_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "ruta_retraso_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "ruta_retraso_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 77,
+        "parameter_mappings": [],
+        "display": "combo",
+        "entity_id": "Su4yn81xFbOiY3uq00mbq",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ruta"
+          ],
+          "series_settings": {
+            "retraso_promedio_min": {
+              "display": "bar",
+              "title": "Retraso promedio (min)"
+            },
+            "puntualidad_pct": {
+              "display": "line",
+              "axis": "right",
+              "title": "Puntualidad (%)"
+            }
+          },
+          "graph.x_axis.title_text": "Ruta",
+          "graph.metrics": [
+            "retraso_promedio_min",
+            "puntualidad_pct"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.546766Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 0,
+      "id": 82,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 77,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 77,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 77,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 77,
+      "entity_id": "t4nQrdkhfe_crknfji_YK",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 3
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "hora",
+            "field_ref": [
+              "field",
+              "hora",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "hora",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 13,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 5.0
+                }
+              }
+            }
+          },
+          {
+            "display_name": "retraso_promedio_min",
+            "field_ref": [
+              "field",
+              "retraso_promedio_min",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "retraso_promedio_min",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 13,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 12.6,
+                  "q1": 16.55,
+                  "q3": 25.775,
+                  "max": 36.2,
+                  "sd": 6.845024395453897,
+                  "avg": 21.253846153846155
+                }
+              }
+            }
+          },
+          {
+            "display_name": "puntualidad_pct",
+            "field_ref": [
+              "field",
+              "puntualidad_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "puntualidad_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 13,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 6.0,
+                  "q1": 22.5,
+                  "q3": 70.35,
+                  "max": 79.8,
+                  "sd": 26.826856998356263,
+                  "avg": 50.723076923076924
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P1. Retraso promedio según la hora de salida programada",
+        "last_used_at": "2026-12-04T04:32:52.593387Z",
+        "type": "question",
+        "query_average_duration": 35,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.593387Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT LPAD(hora_salida::text, 2, '0') || ':00' AS hora,\n       ROUND(SUM(retraso_minutos)::numeric / NULLIF(SUM(vuelos_operados), 0), 1) AS retraso_promedio_min,\n       ROUND(100.0 * SUM(vuelos_puntuales) / NULLIF(SUM(vuelos_operados), 0), 1) AS puntualidad_pct\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY hora_salida ORDER BY hora_salida",
+            "template-tags": {
+              "fecha": {
+                "id": "hora_retraso_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "hora_retraso_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "hora_retraso_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 78,
+        "parameter_mappings": [],
+        "display": "combo",
+        "entity_id": "BbPznKCa0m5KerEiyAarM",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "hora"
+          ],
+          "series_settings": {
+            "retraso_promedio_min": {
+              "display": "bar",
+              "title": "Retraso promedio (min)"
+            },
+            "puntualidad_pct": {
+              "display": "line",
+              "axis": "right",
+              "title": "Puntualidad (%)"
+            }
+          },
+          "graph.x_axis.title_text": "Hora de salida programada",
+          "graph.metrics": [
+            "retraso_promedio_min",
+            "puntualidad_pct"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.593387Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 12,
+      "id": 83,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 78,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 78,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 78,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 78,
+      "entity_id": "1Ek4bPBESDhUhzLNAAfHP",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 3
+    },
+    {
+      "size_x": 10,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "clima_origen",
+            "field_ref": [
+              "field",
+              "clima_origen",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "clima_origen",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.2
+                }
+              }
+            }
+          },
+          {
+            "display_name": "vuelos",
+            "field_ref": [
+              "field",
+              "vuelos",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "base_type": "type/BigInteger",
+            "effective_type": "type/BigInteger",
+            "name": "vuelos",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 16.0,
+                  "q1": 57.25,
+                  "q3": 556.75,
+                  "max": 883.0,
+                  "sd": 351.85607853211803,
+                  "avg": 329.8
+                }
+              }
+            }
+          },
+          {
+            "display_name": "retraso_promedio_min",
+            "field_ref": [
+              "field",
+              "retraso_promedio_min",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "retraso_promedio_min",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 11.6,
+                  "q1": 12.875,
+                  "q3": 44.875,
+                  "max": 60.7,
+                  "sd": 21.061647608864792,
+                  "avg": 28.76
+                }
+              }
+            }
+          },
+          {
+            "display_name": "cancelacion_pct",
+            "field_ref": [
+              "field",
+              "cancelacion_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "cancelacion_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 0.375,
+                  "q3": 4.775,
+                  "max": 11.3,
+                  "sd": 4.686683262180196,
+                  "avg": 3.1
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P2. Efecto del clima en el aeropuerto de origen",
+        "last_used_at": "2026-12-04T04:32:52.637769Z",
+        "type": "question",
+        "query_average_duration": 37,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.637769Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT clima_origen,\n       SUM(cantidad_vuelos) AS vuelos,\n       ROUND(SUM(retraso_minutos)::numeric / NULLIF(SUM(vuelos_operados), 0), 1) AS retraso_promedio_min,\n       ROUND(100.0 * SUM(vuelos_cancelados) / NULLIF(SUM(cantidad_vuelos), 0), 1) AS cancelacion_pct\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY clima_origen\nORDER BY CASE clima_origen WHEN 'Soleado' THEN 1 WHEN 'Nublado' THEN 2 WHEN 'Lluvia' THEN 3 WHEN 'Tormenta' THEN 4 ELSE 5 END",
+            "template-tags": {
+              "fecha": {
+                "id": "clima_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "clima_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "clima_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 79,
+        "parameter_mappings": [],
+        "display": "combo",
+        "entity_id": "o9GlbXNK0Wl6sqB5fmI3f",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "clima_origen"
+          ],
+          "series_settings": {
+            "retraso_promedio_min": {
+              "display": "bar",
+              "title": "Retraso promedio (min)"
+            },
+            "cancelacion_pct": {
+              "display": "line",
+              "axis": "right",
+              "title": "Cancelación (%)"
+            }
+          },
+          "graph.x_axis.title_text": "Clima en el origen",
+          "graph.metrics": [
+            "retraso_promedio_min",
+            "cancelacion_pct"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.637769Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 0,
+      "id": 84,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 79,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 79,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 79,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 79,
+      "entity_id": "SR91bhbaVQaDZEFPsMt8J",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 10
+    },
+    {
+      "size_x": 14,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "Franja horaria",
+            "field_ref": [
+              "field",
+              "Franja horaria",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "Franja horaria",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 5.333333333333333
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Soleado",
+            "field_ref": [
+              "field",
+              "Soleado",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "Soleado",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 9.7,
+                  "q1": 20.0,
+                  "q3": 79.775,
+                  "max": 89.4,
+                  "sd": 39.857621604907635,
+                  "avg": 50.0
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Nublado",
+            "field_ref": [
+              "field",
+              "Nublado",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "Nublado",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 7.975,
+                  "q3": 59.125,
+                  "max": 68.2,
+                  "sd": 34.12364771435395,
+                  "avg": 33.36666666666667
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Lluvia",
+            "field_ref": [
+              "field",
+              "Lluvia",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "Lluvia",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 8.3,
+                  "q1": 8.575000000000001,
+                  "q3": 15.85,
+                  "max": 18.0,
+                  "sd": 5.3113086899557995,
+                  "avg": 11.9
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Tormenta",
+            "field_ref": [
+              "field",
+              "Tormenta",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "Tormenta",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 0.0,
+                  "q3": 2.248239872964392,
+                  "max": 2.9,
+                  "sd": 1.6743157806499145,
+                  "avg": 0.9666666666666667
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Total",
+            "field_ref": [
+              "field",
+              "Total",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "Total",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 6.0,
+                  "q1": 14.125,
+                  "q3": 62.050000000000004,
+                  "max": 69.9,
+                  "sd": 31.95157794747129,
+                  "avg": 38.13333333333333
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P2. Puntualidad (%) por franja horaria y clima",
+        "last_used_at": "2026-12-04T04:32:52.683835Z",
+        "type": "question",
+        "query_average_duration": 34,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.683835Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT franja_horaria AS \"Franja horaria\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Soleado')  / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Soleado'), 0), 1)  AS \"Soleado\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Nublado')  / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Nublado'), 0), 1)  AS \"Nublado\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Lluvia')   / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Lluvia'), 0), 1)   AS \"Lluvia\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Tormenta') / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Tormenta'), 0), 1) AS \"Tormenta\",\n       ROUND(100.0 * SUM(vuelos_puntuales) / NULLIF(SUM(vuelos_operados), 0), 1) AS \"Total\"\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY franja_horaria\nORDER BY MIN(hora_salida)",
+            "template-tags": {
+              "fecha": {
+                "id": "franja_clima_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "franja_clima_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "franja_clima_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 80,
+        "parameter_mappings": [],
+        "display": "table",
+        "entity_id": "c-MiGge0OcQH8A7RTrBzN",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.column_formatting": [
+            {
+              "columns": [
+                "Soleado",
+                "Nublado",
+                "Lluvia",
+                "Tormenta",
+                "Total"
+              ],
+              "type": "range",
+              "colors": [
+                "#ED6E6E",
+                "#FFFFFF",
+                "#84BB4C"
+              ],
+              "min_type": null,
+              "max_type": null,
+              "operator": "=",
+              "highlight_row": false
+            }
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.683835Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 10,
+      "id": 85,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 80,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 80,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 80,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 80,
+      "entity_id": "mrQKkQgP_wPZ9iiwbYZDl",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 10
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "ruta",
+            "field_ref": [
+              "field",
+              "ruta",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "ruta",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 9.0
+                }
+              }
+            }
+          },
+          {
+            "display_name": "ocupacion_pct",
+            "field_ref": [
+              "field",
+              "ocupacion_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "ocupacion_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 57.1,
+                  "q1": 64.6,
+                  "q3": 79.6,
+                  "max": 83.9,
+                  "sd": 9.28440149450201,
+                  "avg": 70.23
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P3. Ocupación por ruta",
+        "last_used_at": "2026-12-04T04:32:52.730824Z",
+        "type": "question",
+        "query_average_duration": 30,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.730824Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT ruta, ROUND(100.0 * SUM(pasajeros) / NULLIF(SUM(asientos_ofertados), 0), 1) AS ocupacion_pct\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY ruta ORDER BY ocupacion_pct DESC",
+            "template-tags": {
+              "fecha": {
+                "id": "ocupacion_ruta_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "ocupacion_ruta_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "ocupacion_ruta_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 81,
+        "parameter_mappings": [],
+        "display": "row",
+        "entity_id": "CeRL0XQ3oLve4cyqyl0-U",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ruta"
+          ],
+          "graph.show_values": true,
+          "graph.x_axis.title_text": "Ruta",
+          "graph.y_axis.title_text": "Ocupación (%)",
+          "graph.metrics": [
+            "ocupacion_pct"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.730824Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 0,
+      "id": 86,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 81,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 81,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 81,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 81,
+      "entity_id": "zJunQ9830ZRndcXTk_nuR",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 17
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "semana",
+            "field_ref": [
+              "field",
+              "semana",
+              {
+                "base-type": "type/Date"
+              }
+            ],
+            "base_type": "type/Date",
+            "effective_type": "type/Date",
+            "name": "semana",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 18,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2025-12-29T00:00:00-06:00",
+                  "latest": "2026-04-27T00:00:00-06:00"
+                }
+              }
+            }
+          },
+          {
+            "display_name": "pasajeros",
+            "field_ref": [
+              "field",
+              "pasajeros",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "base_type": "type/BigInteger",
+            "effective_type": "type/BigInteger",
+            "name": "pasajeros",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 18,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 1851.0,
+                  "q1": 2806.0,
+                  "q3": 3013.0,
+                  "max": 3570.0,
+                  "sd": 343.27639447904943,
+                  "avg": 2868.277777777778
+                }
+              }
+            }
+          },
+          {
+            "display_name": "ingresos_usd",
+            "field_ref": [
+              "field",
+              "ingresos_usd",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "ingresos_usd",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 18,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 140660.74,
+                  "q1": 274884.4,
+                  "q3": 296521.57,
+                  "max": 351593.78,
+                  "sd": 46386.34152342055,
+                  "avg": 276538.79722222226
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P4. Evolución semanal: pasajeros e ingresos",
+        "last_used_at": "2026-12-04T04:32:52.775351Z",
+        "type": "question",
+        "query_average_duration": 30,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.775351Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT DATE_TRUNC('week', fecha)::date AS semana,\n       SUM(pasajeros) AS pasajeros, SUM(ingresos_usd) AS ingresos_usd\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY 1 ORDER BY 1",
+            "template-tags": {
+              "fecha": {
+                "id": "evolucion_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "evolucion_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "evolucion_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 82,
+        "parameter_mappings": [],
+        "display": "line",
+        "entity_id": "lp5bqfELo8z06Ir6pjNeM",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "semana"
+          ],
+          "graph.x_axis.title_text": "Semana",
+          "series_settings": {
+            "ingresos_usd": {
+              "axis": "right",
+              "title": "Ingresos (USD)"
+            },
+            "pasajeros": {
+              "title": "Pasajeros"
+            }
+          },
+          "graph.metrics": [
+            "pasajeros",
+            "ingresos_usd"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.775351Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 0,
+      "id": 87,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 82,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 82,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 82,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 82,
+      "entity_id": "wAteClf6kpcCjv_vJATtm",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 24
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "dia_semana",
+            "field_ref": [
+              "field",
+              "dia_semana",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "dia_semana",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 7,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 6.571428571428571
+                }
+              }
+            }
+          },
+          {
+            "display_name": "ocupacion_pct",
+            "field_ref": [
+              "field",
+              "ocupacion_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "ocupacion_pct",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 7,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 64.8,
+                  "q1": 69.0,
+                  "q3": 80.0,
+                  "max": 81.9,
+                  "sd": 6.458254223785839,
+                  "avg": 73.57142857142857
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P3. Ocupación por día de la semana",
+        "last_used_at": "2026-12-04T04:32:52.828701Z",
+        "type": "question",
+        "query_average_duration": 29,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.828701Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT dia_semana, ROUND(100.0 * SUM(pasajeros) / NULLIF(SUM(asientos_ofertados), 0), 1) AS ocupacion_pct\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY dia_semana\nORDER BY ARRAY_POSITION(ARRAY['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']::text[], dia_semana::text)",
+            "template-tags": {
+              "fecha": {
+                "id": "ocupacion_dia_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  115,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "ocupacion_dia_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  128,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "clima": {
+                "id": "ocupacion_dia_clima",
+                "name": "clima",
+                "display-name": "Clima en el origen",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  108,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 83,
+        "parameter_mappings": [],
+        "display": "bar",
+        "entity_id": "5QDaNLrvM96y_zP3in5Xb",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "dia_semana"
+          ],
+          "graph.show_values": true,
+          "graph.x_axis.title_text": "Día de la semana",
+          "graph.y_axis.title_text": "Ocupación (%)",
+          "graph.metrics": [
+            "ocupacion_pct"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.828701Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 12,
+      "id": 88,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 83,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 83,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_clima",
+          "card_id": 83,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "clima"
+            ]
+          ]
+        }
+      ],
+      "card_id": 83,
+      "entity_id": "VUvaL2xfOnrZsEeW3JBaU",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 17
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "canal",
+            "field_ref": [
+              "field",
+              "canal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "canal",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 15.0
+                }
+              }
+            }
+          },
+          {
+            "display_name": "ingresos_usd",
+            "field_ref": [
+              "field",
+              "ingresos_usd",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "ingresos_usd",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 526265.96,
+                  "q1": 665371.31,
+                  "q3": 1808936.79,
+                  "max": 2389984.68,
+                  "sd": 820909.2326584753,
+                  "avg": 1237154.05
+                }
+              }
+            }
+          },
+          {
+            "display_name": "ingreso_por_pasajero",
+            "field_ref": [
+              "field",
+              "ingreso_por_pasajero",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "ingreso_por_pasajero",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 91.72,
+                  "q1": 94.13499999999999,
+                  "q3": 99.815,
+                  "max": 101.5,
+                  "sd": 4.066337418365574,
+                  "avg": 96.975
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P5. Ingresos e ingreso por pasajero según canal de venta",
+        "last_used_at": "2026-12-04T04:32:52.891007Z",
+        "type": "question",
+        "query_average_duration": 32,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.891007Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT canal, SUM(monto_usd) AS ingresos_usd,\n       ROUND(SUM(monto_usd) / NULLIF(SUM(pasajeros), 0), 2) AS ingreso_por_pasajero\nFROM bi.reservas WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] AND estado <> 'cancelada'\nGROUP BY canal ORDER BY ingresos_usd DESC",
+            "template-tags": {
+              "fecha": {
+                "id": "canal_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  102,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "canal_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  103,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 84,
+        "parameter_mappings": [],
+        "display": "combo",
+        "entity_id": "ow72t5bFPOmQXF_HJQ1ue",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "canal"
+          ],
+          "graph.x_axis.title_text": "Canal de venta",
+          "series_settings": {
+            "ingresos_usd": {
+              "display": "bar",
+              "title": "Ingresos (USD)"
+            },
+            "ingreso_por_pasajero": {
+              "display": "line",
+              "axis": "right",
+              "title": "USD por pasajero"
+            }
+          },
+          "graph.metrics": [
+            "ingresos_usd",
+            "ingreso_por_pasajero"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.891007Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 0,
+      "id": 89,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 84,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 84,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        }
+      ],
+      "card_id": 84,
+      "entity_id": "XI5ATV8AMABIvw3FjeNuZ",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 31
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "rango_anticipacion",
+            "field_ref": [
+              "field",
+              "rango_anticipacion",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "rango_anticipacion",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 15.5
+                }
+              }
+            }
+          },
+          {
+            "display_name": "reservas",
+            "field_ref": [
+              "field",
+              "reservas",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "base_type": "type/BigInteger",
+            "effective_type": "type/BigInteger",
+            "name": "reservas",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 2387.0,
+                  "q1": 4241.5,
+                  "q3": 9986.0,
+                  "max": 12180.0,
+                  "sd": 4062.219949321635,
+                  "avg": 7113.75
+                }
+              }
+            }
+          },
+          {
+            "display_name": "tarifa_por_pasajero",
+            "field_ref": [
+              "field",
+              "tarifa_por_pasajero",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "base_type": "type/Decimal",
+            "effective_type": "type/Decimal",
+            "name": "tarifa_por_pasajero",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 82.77,
+                  "q1": 88.44999999999999,
+                  "q3": 114.495,
+                  "max": 122.31,
+                  "sd": 16.980530763200548,
+                  "avg": 101.4725
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "P5. Tarifa por pasajero según anticipación de la compra",
+        "last_used_at": "2026-12-04T04:32:52.95139Z",
+        "type": "question",
+        "query_average_duration": 34,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.95139Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT rango_anticipacion, SUM(cantidad_reservas) AS reservas,\n       ROUND(SUM(monto_usd) / NULLIF(SUM(pasajeros), 0), 2) AS tarifa_por_pasajero\nFROM bi.reservas WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] AND estado <> 'cancelada'\nGROUP BY rango_anticipacion ORDER BY rango_anticipacion",
+            "template-tags": {
+              "fecha": {
+                "id": "anticipacion_fecha",
+                "name": "fecha",
+                "display-name": "Fecha del vuelo",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  102,
+                  null
+                ],
+                "widget-type": "date/all-options"
+              },
+              "ruta": {
+                "id": "anticipacion_ruta",
+                "name": "ruta",
+                "display-name": "Ruta",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  103,
+                  null
+                ],
+                "widget-type": "string/="
+              }
+            }
+          }
+        },
+        "id": 85,
+        "parameter_mappings": [],
+        "display": "bar",
+        "entity_id": "6BsvFLoqhlQ0aGOTy0AjE",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "rango_anticipacion"
+          ],
+          "graph.show_values": true,
+          "graph.x_axis.title_text": "Anticipación de la compra",
+          "graph.y_axis.title_text": "Tarifa por pasajero (USD)",
+          "graph.metrics": [
+            "tarifa_por_pasajero"
+          ]
+        },
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.95139Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 12,
+      "id": 90,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_fecha",
+          "card_id": 85,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "fecha"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_ruta",
+          "card_id": 85,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "ruta"
+            ]
+          ]
+        }
+      ],
+      "card_id": 85,
+      "entity_id": "ZJJofC2AubSO8Rct3m476",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 31
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "display_name": "Regla",
+            "field_ref": [
+              "field",
+              "Regla",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "Regla",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 26,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 3.0
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Fuente",
+            "field_ref": [
+              "field",
+              "Fuente",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "Fuente",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.538461538461538
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Acción",
+            "field_ref": [
+              "field",
+              "Acción",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "Acción",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.769230769230769
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Registros",
+            "field_ref": [
+              "field",
+              "Registros",
+              {
+                "base-type": "type/Integer"
+              }
+            ],
+            "base_type": "type/Integer",
+            "effective_type": "type/Integer",
+            "name": "Registros",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 21,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 6.0,
+                  "q3": 41.0,
+                  "max": 236.0,
+                  "sd": 60.807944825048594,
+                  "avg": 42.61538461538461
+                }
+              }
+            }
+          },
+          {
+            "display_name": "Descripción",
+            "field_ref": [
+              "field",
+              "Descripción",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "base_type": "type/Text",
+            "effective_type": "type/Text",
+            "name": "Descripción",
+            "semantic_type": null,
+            "fingerprint": {
+              "global": {
+                "distinct-count": 26,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 62.61538461538461
+                }
+              }
+            }
+          }
+        ],
+        "initially_published_at": null,
+        "can_write": true,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 3,
+        "query_type": "native",
+        "name": "Calidad de datos — última ejecución del pipeline",
+        "last_used_at": "2026-12-04T04:32:52.99039Z",
+        "type": "question",
+        "query_average_duration": 26,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-04T04:32:52.99039Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "database": 2,
+          "type": "native",
+          "native": {
+            "query": "SELECT regla AS \"Regla\", fuente AS \"Fuente\", accion AS \"Acción\", registros AS \"Registros\", descripcion AS \"Descripción\" FROM bi.calidad_ultima_ejecucion ORDER BY regla",
+            "template-tags": {}
+          }
+        },
+        "id": 86,
+        "parameter_mappings": [],
+        "display": "table",
+        "entity_id": "wPb8U80b3rqk9ToKjQsOC",
+        "collection_preview": true,
+        "visualization_settings": {},
+        "metabase_version": "v0.50.26 (5a65f46)",
+        "parameters": [],
+        "created_at": "2026-12-04T04:32:52.99039Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-04T04:32:53.038173Z",
+      "col": 0,
+      "id": 91,
+      "parameter_mappings": [],
+      "card_id": 86,
+      "entity_id": "3llcpcd7yUSmWgsi2GKXE",
+      "visualization_settings": {},
+      "size_y": 9,
+      "dashboard_id": 5,
+      "created_at": "2026-12-04T04:32:53.038173Z",
+      "row": 38
+    }
+  ],
+  "param_values": null,
+  "initially_published_at": null,
+  "can_write": true,
+  "tabs": [],
+  "enable_embedding": false,
+  "collection_id": 3,
+  "show_in_getting_started": false,
+  "name": "Operaciones y decisiones — Aerolínea Regional",
+  "width": "fixed",
+  "caveats": null,
+  "collection_authority_level": null,
+  "creator_id": 1,
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "last_used_param_values": {},
+  "id": 5,
+  "position": null,
+  "entity_id": "rHafw7foUehxaSdmaScex",
+  "param_fields": {
+    "102": {
+      "semantic_type": null,
+      "table_id": 11,
+      "name": "fecha_vuelo",
+      "has_field_values": "none",
+      "fk_target_field_id": null,
+      "dimensions": [],
+      "id": 102,
+      "target": null,
+      "display_name": "Fecha Vuelo",
+      "name_field": null,
+      "base_type": "type/Date"
+    },
+    "115": {
+      "semantic_type": null,
+      "table_id": 12,
+      "name": "fecha",
+      "has_field_values": "none",
+      "fk_target_field_id": null,
+      "dimensions": [],
+      "id": 115,
+      "target": null,
+      "display_name": "Fecha",
+      "name_field": null,
+      "base_type": "type/Date"
+    },
+    "103": {
+      "semantic_type": "type/Category",
+      "table_id": 11,
+      "name": "ruta",
+      "has_field_values": "list",
+      "fk_target_field_id": null,
+      "dimensions": [],
+      "id": 103,
+      "target": null,
+      "display_name": "Ruta",
+      "name_field": null,
+      "base_type": "type/Text"
+    },
+    "128": {
+      "semantic_type": "type/Category",
+      "table_id": 12,
+      "name": "ruta",
+      "has_field_values": "list",
+      "fk_target_field_id": null,
+      "dimensions": [],
+      "id": 128,
+      "target": null,
+      "display_name": "Ruta",
+      "name_field": null,
+      "base_type": "type/Text"
+    },
+    "108": {
+      "semantic_type": "type/Category",
+      "table_id": 12,
+      "name": "clima_origen",
+      "has_field_values": "list",
+      "fk_target_field_id": null,
+      "dimensions": [],
+      "id": 108,
+      "target": null,
+      "display_name": "Clima Origen",
+      "name_field": null,
+      "base_type": "type/Text"
+    }
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Dashboard del proyecto ISW-623 (Grupo 5)",
+    "archived": false,
+    "slug": "aerolinea_regional",
+    "name": "Aerolínea Regional",
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 3,
+    "entity_id": "joMkYnEzoW-F9Am8ub73u",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-04T04:18:07.524739Z"
+  },
+  "parameters": [
+    {
+      "id": "p_fecha",
+      "name": "Fecha del vuelo",
+      "slug": "fecha",
+      "type": "date/all-options",
+      "sectionId": "date"
+    },
+    {
+      "id": "p_ruta",
+      "name": "Ruta",
+      "slug": "ruta",
+      "type": "string/=",
+      "sectionId": "string"
+    },
+    {
+      "id": "p_clima",
+      "name": "Clima en el origen",
+      "slug": "clima",
+      "type": "string/=",
+      "sectionId": "string"
+    }
+  ],
+  "auto_apply_filters": true,
+  "public_uuid": null,
+  "points_of_interest": null
+}

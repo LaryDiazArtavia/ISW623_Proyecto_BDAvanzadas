@@ -1,0 +1,164 @@
+{
+  "fecha": "2026-12-04T04:05:47",
+  "parametros": {
+    "vuelos": 200000,
+    "eventos": 100000,
+    "repeticiones": 7
+  },
+  "pruebas": [
+    {
+      "funcion": "Fuente relacional y DW",
+      "prueba": "Carga masiva de 200,000 hechos",
+      "unidad": "ms",
+      "valores": {
+        "PostgreSQL": 1053.1,
+        "MongoDB": 716.9
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Fuente relacional y DW",
+      "prueba": "Agregación ruta x mes (consulta típica del cubo)",
+      "unidad": "ms",
+      "valores": {
+        "PostgreSQL": 31.9,
+        "MongoDB": 215.78
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Fuente relacional y DW",
+      "prueba": "Join con dimensión + subtotales (CUBE / $lookup)",
+      "unidad": "ms",
+      "valores": {
+        "PostgreSQL": 39.22,
+        "MongoDB": 4016.44
+      },
+      "mejor": "menor",
+      "nota": "MongoDB no tiene CUBE/ROLLUP: el subtotal general requiere otra etapa o consulta."
+    },
+    {
+      "funcion": "Fuente relacional y DW",
+      "prueba": "Filtro por rango de fechas (índice)",
+      "unidad": "ms",
+      "valores": {
+        "PostgreSQL": 2.68,
+        "MongoDB": 17.39
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Fuente relacional y DW",
+      "prueba": "Registros inválidos rechazados por el motor (de 4)",
+      "unidad": "registros",
+      "valores": {
+        "PostgreSQL": 4,
+        "MongoDB": 0
+      },
+      "mejor": "mayor",
+      "nota": "PostgreSQL aplica FK, CHECK y NOT NULL de forma declarativa; MongoDB los acepta sin validador."
+    },
+    {
+      "funcion": "Fuente relacional y DW",
+      "prueba": "Espacio en disco (datos + índices)",
+      "unidad": "MB",
+      "valores": {
+        "PostgreSQL": 20.5,
+        "MongoDB": 10.6
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Reservas semiestructuradas",
+      "prueba": "Carga de 30,000 reservas anidadas",
+      "unidad": "ms",
+      "valores": {
+        "MongoDB": 326.9,
+        "PostgreSQL JSONB": 378.3
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Reservas semiestructuradas",
+      "prueba": "Buscar reserva por pasaporte de un pasajero (arreglo anidado)",
+      "unidad": "ms",
+      "valores": {
+        "MongoDB": 0.22,
+        "PostgreSQL JSONB": 0.15
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Reservas semiestructuradas",
+      "prueba": "Pasajeros por nacionalidad y canal (unwind de arreglo)",
+      "unidad": "ms",
+      "valores": {
+        "MongoDB": 33.51,
+        "PostgreSQL JSONB": 81.84
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Reservas semiestructuradas",
+      "prueba": "Actualizar el asiento de un pasajero dentro del documento",
+      "unidad": "ms",
+      "valores": {
+        "MongoDB": 0.33,
+        "PostgreSQL JSONB": 2.17
+      },
+      "mejor": "menor",
+      "nota": ""
+    },
+    {
+      "funcion": "Eventos en tiempo real",
+      "prueba": "Publicación de 100,000 eventos (acks=all / pipeline)",
+      "unidad": "eventos/s",
+      "valores": {
+        "Kafka": 585082,
+        "Redis Streams": 178096
+      },
+      "mejor": "mayor",
+      "nota": ""
+    },
+    {
+      "funcion": "Eventos en tiempo real",
+      "prueba": "Consumo (lectura completa)",
+      "unidad": "eventos/s",
+      "valores": {
+        "Kafka": 31352,
+        "Redis Streams": 191249
+      },
+      "mejor": "mayor",
+      "nota": ""
+    },
+    {
+      "funcion": "Eventos en tiempo real",
+      "prueba": "Relectura completa por un segundo grupo de consumidores",
+      "unidad": "eventos",
+      "valores": {
+        "Kafka": 100000,
+        "Redis Streams": 100000
+      },
+      "mejor": "mayor",
+      "nota": "Ambos permiten releer; Kafka guarda el offset de cada grupo en el broker."
+    },
+    {
+      "funcion": "Eventos en tiempo real",
+      "prueba": "Durabilidad por defecto",
+      "unidad": "texto",
+      "valores": {
+        "Kafka": "log en disco, retención 7 días",
+        "Redis Streams": "en memoria (34.9 MB), appendonly=no"
+      },
+      "mejor": "cualitativo",
+      "nota": ""
+    }
+  ]
+}

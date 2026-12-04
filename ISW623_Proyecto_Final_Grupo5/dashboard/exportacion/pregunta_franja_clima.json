@@ -1,0 +1,117 @@
+{
+  "cache_invalidated_at": null,
+  "description": null,
+  "archived": false,
+  "collection_position": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "initially_published_at": null,
+  "can_write": true,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 3,
+  "query_type": "native",
+  "name": "P2. Puntualidad (%) por franja horaria y clima",
+  "last_query_start": "2026-12-04T04:32:53.441176Z",
+  "dashboard_count": 1,
+  "type": "question",
+  "average_query_time": 28.0,
+  "creator_id": 1,
+  "moderation_reviews": [],
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "database": 2,
+    "type": "native",
+    "native": {
+      "query": "SELECT franja_horaria AS \"Franja horaria\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Soleado')  / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Soleado'), 0), 1)  AS \"Soleado\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Nublado')  / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Nublado'), 0), 1)  AS \"Nublado\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Lluvia')   / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Lluvia'), 0), 1)   AS \"Lluvia\",\n       ROUND(100.0 * SUM(vuelos_puntuales) FILTER (WHERE clima_origen = 'Tormenta') / NULLIF(SUM(vuelos_operados) FILTER (WHERE clima_origen = 'Tormenta'), 0), 1) AS \"Tormenta\",\n       ROUND(100.0 * SUM(vuelos_puntuales) / NULLIF(SUM(vuelos_operados), 0), 1) AS \"Total\"\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY franja_horaria\nORDER BY MIN(hora_salida)",
+      "template-tags": {
+        "fecha": {
+          "id": "franja_clima_fecha",
+          "name": "fecha",
+          "display-name": "Fecha del vuelo",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            115,
+            null
+          ],
+          "widget-type": "date/all-options"
+        },
+        "ruta": {
+          "id": "franja_clima_ruta",
+          "name": "ruta",
+          "display-name": "Ruta",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            128,
+            null
+          ],
+          "widget-type": "string/="
+        },
+        "clima": {
+          "id": "franja_clima_clima",
+          "name": "clima",
+          "display-name": "Clima en el origen",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            108,
+            null
+          ],
+          "widget-type": "string/="
+        }
+      }
+    }
+  },
+  "id": 80,
+  "parameter_mappings": [],
+  "display": "table",
+  "entity_id": "c-MiGge0OcQH8A7RTrBzN",
+  "collection_preview": true,
+  "visualization_settings": {
+    "table.column_formatting": [
+      {
+        "columns": [
+          "Soleado",
+          "Nublado",
+          "Lluvia",
+          "Tormenta",
+          "Total"
+        ],
+        "type": "range",
+        "colors": [
+          "#ED6E6E",
+          "#FFFFFF",
+          "#84BB4C"
+        ],
+        "min_type": null,
+        "max_type": null,
+        "operator": "=",
+        "highlight_row": false
+      }
+    ]
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Dashboard del proyecto ISW-623 (Grupo 5)",
+    "archived": false,
+    "slug": "aerolinea_regional",
+    "name": "Aerolínea Regional",
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 3,
+    "entity_id": "joMkYnEzoW-F9Am8ub73u",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-04T04:18:07.524739Z"
+  },
+  "metabase_version": "v0.50.26 (5a65f46)",
+  "parameters": [],
+  "parameter_usage_count": 0,
+  "public_uuid": null
+}

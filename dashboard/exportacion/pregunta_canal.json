@@ -1,0 +1,103 @@
+{
+  "cache_invalidated_at": null,
+  "description": null,
+  "archived": false,
+  "collection_position": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "initially_published_at": null,
+  "can_write": true,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 3,
+  "query_type": "native",
+  "name": "P5. Ingresos e ingreso por pasajero según canal de venta",
+  "last_query_start": "2026-12-04T04:32:53.589307Z",
+  "dashboard_count": 1,
+  "type": "question",
+  "average_query_time": 39.0,
+  "creator_id": 1,
+  "moderation_reviews": [],
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "database": 2,
+    "type": "native",
+    "native": {
+      "query": "SELECT canal, SUM(monto_usd) AS ingresos_usd,\n       ROUND(SUM(monto_usd) / NULLIF(SUM(pasajeros), 0), 2) AS ingreso_por_pasajero\nFROM bi.reservas WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] AND estado <> 'cancelada'\nGROUP BY canal ORDER BY ingresos_usd DESC",
+      "template-tags": {
+        "fecha": {
+          "id": "canal_fecha",
+          "name": "fecha",
+          "display-name": "Fecha del vuelo",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            102,
+            null
+          ],
+          "widget-type": "date/all-options"
+        },
+        "ruta": {
+          "id": "canal_ruta",
+          "name": "ruta",
+          "display-name": "Ruta",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            103,
+            null
+          ],
+          "widget-type": "string/="
+        }
+      }
+    }
+  },
+  "id": 84,
+  "parameter_mappings": [],
+  "display": "combo",
+  "entity_id": "ow72t5bFPOmQXF_HJQ1ue",
+  "collection_preview": true,
+  "visualization_settings": {
+    "graph.dimensions": [
+      "canal"
+    ],
+    "graph.x_axis.title_text": "Canal de venta",
+    "series_settings": {
+      "ingresos_usd": {
+        "display": "bar",
+        "title": "Ingresos (USD)"
+      },
+      "ingreso_por_pasajero": {
+        "display": "line",
+        "axis": "right",
+        "title": "USD por pasajero"
+      }
+    },
+    "graph.metrics": [
+      "ingresos_usd",
+      "ingreso_por_pasajero"
+    ]
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Dashboard del proyecto ISW-623 (Grupo 5)",
+    "archived": false,
+    "slug": "aerolinea_regional",
+    "name": "Aerolínea Regional",
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 3,
+    "entity_id": "joMkYnEzoW-F9Am8ub73u",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-04T04:18:07.524739Z"
+  },
+  "metabase_version": "v0.50.26 (5a65f46)",
+  "parameters": [],
+  "parameter_usage_count": 0,
+  "public_uuid": null
+}

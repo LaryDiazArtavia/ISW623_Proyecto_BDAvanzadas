@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe técnico — Plataforma de datos de la Aerolínea Regional (Grupo 5)</title>
+<style>
+  @page { size: Letter; margin: 22mm 20mm 20mm 20mm; }
+  :root { --tinta: #1f2933; --suave: #52606d; --linea: #d9e2ec; --acento: #2a5d8f; --fondo: #f5f7fa; }
+  html { font-family: "Linux Libertine O", "Gentium Book Basic", Georgia, serif; font-size: 10.6pt; color: var(--tinta); line-height: 1.42; }
+  body { margin: 0; }
+  h1, h2, h3, .portada, th, figcaption, .kpi, .etq { font-family: Carlito, "Liberation Sans", sans-serif; }
+  h1 { font-size: 20pt; margin: 0 0 4mm; color: var(--acento); }
+  h2 { font-size: 14.5pt; margin: 7mm 0 2.5mm; color: var(--acento); border-bottom: 1px solid var(--linea); padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 4.5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.4mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 2.4mm 5mm; padding-left: 3mm; }
+  li { margin-bottom: .6mm; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: var(--fondo); padding: 0 .8mm; border-radius: 1mm; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; background: var(--fondo); padding: 2.5mm 3mm; border-radius: 1.5mm; white-space: pre-wrap; margin: 0 0 3mm; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3.5mm; font-size: 8.9pt; break-inside: avoid; }
+  th { text-align: left; font-weight: 700; color: var(--suave); border-bottom: 1.4px solid var(--tinta); padding: 1.2mm 1.5mm; font-size: 8.6pt; }
+  td { border-bottom: 1px solid var(--linea); padding: 1.1mm 1.5mm; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  figure { margin: 2mm 0 4mm; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--linea); border-radius: 1mm; }
+  figcaption { font-size: 8.6pt; color: var(--suave); margin-top: 1.2mm; }
+  .portada { height: 235mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .portada .inst { font-size: 11pt; color: var(--suave); letter-spacing: .04em; }
+  .portada .titulo { font-size: 30pt; font-weight: 700; line-height: 1.1; color: var(--tinta); margin-top: 45mm; }
+  .portada .sub { font-size: 14pt; color: var(--acento); margin-top: 5mm; }
+  .portada .datos { font-size: 11pt; line-height: 1.7; border-top: 2px solid var(--acento); padding-top: 5mm; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 4mm; break-inside: avoid; }
+  .kpi { border: 1px solid var(--linea); border-radius: 1.5mm; padding: 2.5mm 3mm; }
+  .kpi b { display: block; font-size: 16pt; color: var(--tinta); }
+  .kpi span { font-size: 8.4pt; color: var(--suave); }
+  .nota { border-left: 3px solid var(--acento); background: var(--fondo); padding: 2mm 3mm; margin: 2mm 0 3.5mm; font-size: 9.6pt; break-inside: avoid; }
+  .salto { break-before: page; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .indice { columns: 2; font-family: Carlito, sans-serif; font-size: 10.5pt; }
+  .indice li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="inst">UNIVERSIDAD TÉCNICA NACIONAL · SEDE SAN CARLOS<br>ISW-623 BASES DE DATOS AVANZADAS · PROYECTO FINAL</div>
+  <div>
+    <div class="titulo">Plataforma de datos para una aerolínea regional</div>
+    <div class="sub">Ingesta multifuente, lago de datos con calidad, data warehouse en estrella, OLAP y tablero de decisiones</div>
+  </div>
+  <div class="datos">
+    <b>Grupo 5</b><br>
+    Byron Josué Bolaños Zamora · Kristel Yuridia Bravo Rivera<br>
+    Lary Fabiana Díaz Artavia · Marypaz López Sánchez<br>
+    <span style="color:#52606d">Informe técnico · diciembre de 2026 · semilla del grupo 3205</span>
+  </div>
+</section>
+
+<h1>Contenido</h1>
+<ol class="indice">
+  <li>Resumen ejecutivo</li>
+  <li>Caso y preguntas de decisión</li>
+  <li>Arquitectura</li>
+  <li>Fuentes y generación de datos</li>
+  <li>Ingesta con NiFi</li>
+  <li>Calidad de datos</li>
+  <li>Modelo dimensional</li>
+  <li>Orquestación con Airflow</li>
+  <li>OLAP</li>
+  <li>Dashboard y hallazgos</li>
+  <li>Selección de SGBD</li>
+  <li>Seguridad y Ley 8968</li>
+  <li>Respaldo, restauración y retención</li>
+  <li>Reproducibilidad</li>
+  <li>Limitaciones y trabajo futuro</li>
+  <li>Anexo: mapa de entregables</li>
+</ol>
+
+<h2>1. Resumen ejecutivo</h2>
+<p>Se construyó una plataforma de datos completa para una aerolínea regional costarricense que opera 10 rutas domésticas desde San José. La plataforma integra cuatro fuentes heterogéneas:</p>
+<ul>
+  <li>un sistema de operaciones en PostgreSQL;</li>
+  <li>reservas semiestructuradas en MongoDB;</li>
+  <li>reportes meteorológicos en archivos CSV;</li>
+  <li>eventos de vuelo en tiempo real en Kafka.</li>
+</ul>
+<p>Apache NiFi ingiere las cuatro fuentes a la zona <i>raw</i> de un lago en MinIO. Un proceso de calidad con 26 reglas documentadas produce las zonas <i>curated</i> (Parquet particionado) y <i>rejected</i>. Airflow carga de forma idempotente y validada un data warehouse en estrella sobre PostgreSQL, que alimenta un cubo OLAP materializado y un tablero en Metabase.</p>
+<p>Toda la plataforma (11 contenedores) se levanta desde cero con <code>docker compose up -d --build</code> y no requiere pasos manuales. Con las imágenes descargadas, queda operativa en <b>51 s</b> y completa su primera carga del DW en <b>118 s</b>.</p>
+<div class="kpis">
+  <div class="kpi"><b>4</b><span>fuentes integradas, incluida una en streaming</span></div>
+  <div class="kpi"><b>26</b><span>reglas de calidad; lo inyectado coincide con lo detectado</span></div>
+  <div class="kpi"><b>9/9</b><span>indicadores de cuadre curated = DW por lote</span></div>
+  <div class="kpi"><b>30/30</b><span>pruebas de mínimo privilegio y enmascarado</span></div>
+</div>
+<p>El tablero permitió encontrar cuatro hallazgos accionables en el periodo histórico (enero–abril de 2026). Cada uno se presenta con sus cifras, una acción y su limitación:</p>
+<ol>
+  <li>La puntualidad cae de 70.2 % en la mañana a 38.9 % en la tarde.</li>
+  <li>Con tormenta, la cancelación es 34 veces mayor que con sol.</li>
+  <li>Las rutas de Limón dejan 8 331 asientos vacíos, mientras SJO ↔ LIR supera el 81 % de ocupación.</li>
+  <li>Comprar con menos de 3 días de anticipación cuesta 48 % más que hacerlo con 30 días o más.</li>
+</ol>
+
+<h2>2. Caso y preguntas de decisión</h2>
+<p>La aerolínea opera seis aeropuertos y una flota de seis aeronaves de distinto tamaño, desde turbohélices ATR 72 de 70 asientos hasta Cessna Grand Caravan de 12. La gerencia de operaciones necesita responder cinco preguntas:</p>
+<table>
+  <tr><th>#</th><th>Pregunta de decisión</th><th>Decisión que habilita</th></tr>
+  <tr><td>P1</td><td>¿Qué rutas y horarios concentran los retrasos?</td><td>Rediseño del itinerario y de los tiempos de rotación</td></tr>
+  <tr><td>P2</td><td>¿Cómo afecta el clima a los retrasos y las cancelaciones?</td><td>Planificación con pronóstico y comunicación al pasajero</td></tr>
+  <tr><td>P3</td><td>¿Qué rutas y días aprovechan bien la capacidad?</td><td>Asignación de flota y de frecuencias</td></tr>
+  <tr><td>P4</td><td>¿Cómo evolucionan la demanda y los ingresos?</td><td>Estacionalidad (Semana Santa, temporada seca)</td></tr>
+  <tr><td>P5</td><td>¿Qué canales y qué anticipación de compra generan más ingreso?</td><td>Política tarifaria y de canales</td></tr>
+</table>
+
+<h2>3. Arquitectura</h2>
+<figure><img src="../img/arquitectura.svg" alt="Arquitectura"><figcaption>Figura 1. Arquitectura de la plataforma: fuentes, ingesta, lago por zonas, orquestación con el DW y consumo. La seguridad es transversal a todas las capas.</figcaption></figure>
+<table>
+  <tr><th>Capa</th><th>Componente</th><th>Decisión de diseño</th></tr>
+  <tr><td>Fuentes</td><td>PostgreSQL 16, MongoDB 7, CSV, Kafka 3.8 (KRaft)</td><td>Un simulador en vivo escribe en las cuatro fuentes para demostrar la ingesta incremental y el streaming en tiempo real</td></tr>
+  <tr><td>Ingesta</td><td>NiFi 2.0 (HTTPS)</td><td>Flujo versionado en JSON que se importa automáticamente; los secretos se guardan en un contexto de parámetros sensibles y no se exportan</td></tr>
+  <tr><td>Lago</td><td>MinIO: <code>raw</code>, <code>curated</code>, <code>rejected</code></td><td>Zonas con usuario, política y retención propios; curated versionado</td></tr>
+  <tr><td>Orquestación</td><td>Airflow 2.10 (LocalExecutor)</td><td>DAG de 7 tareas cada 15 minutos; falla si curated y el DW no cuadran</td></tr>
+  <tr><td>DW / OLAP</td><td>PostgreSQL <code>aerolinea_dw</code></td><td>Esquema <code>dw</code> (estrella + cubo) separado del esquema semántico <code>bi</code> que consume Metabase</td></tr>
+  <tr><td>BI</td><td>Metabase 0.50</td><td>Tablero creado por API, verificado y exportado a JSON; lee solo el esquema <code>bi</code></td></tr>
+</table>
+
+<h2>4. Fuentes y generación de datos</h2>
+<p>Los datos son sintéticos y deterministas. Se generan con la semilla del grupo, que se calcula como <code>(suma de los carnés) mod 10 000</code>. La semilla actual es 3205 y se puede recalcular con la variable <code>CARNES_GRUPO</code>. Cada registro usa un generador aleatorio derivado de su propia clave, así que el mismo vuelo produce siempre las mismas reservas y los mismos eventos, sin importar el orden de generación.</p>
+<table>
+  <tr><th>Fuente</th><th>Contenido</th><th class="n">Histórico (ene–abr 2026)</th><th>Mecanismo de cambio</th></tr>
+  <tr><td>PostgreSQL <code>operaciones</code></td><td>aeropuertos, rutas, aeronaves, tripulantes y vuelos (5 tablas con FK)</td><td class="n">1 644 vuelos</td><td>Columna <code>actualizado_en</code> mantenida por un disparador</td></tr>
+  <tr><td>MongoDB <code>reservas</code></td><td>Reserva con arreglo de pasajeros (datos personales)</td><td class="n">30 782 reservas</td><td>Inserción y actualización de estado</td></tr>
+  <tr><td>Archivo CSV</td><td>Clima diario por aeropuerto</td><td class="n">725 filas</td><td>Un archivo nuevo por día</td></tr>
+  <tr><td>Kafka <code>vuelos.eventos</code></td><td>Embarque, despegue, aterrizaje y cancelación (3 particiones)</td><td class="n">7 510 eventos</td><td>Productor idempotente; 3 % de duplicados intencionales</td></tr>
+</table>
+<p>El generador modela patrones de negocio plausibles:</p>
+<ul>
+  <li>clima por región y temporada;</li>
+  <li>retrasos que se acumulan durante el día;</li>
+  <li>demanda alta en Semana Santa y los fines de semana;</li>
+  <li>tarifas dinámicas según la anticipación y el canal.</li>
+</ul>
+<p>También <b>inyecta anomalías con conteos conocidos</b>, registrados en <code>resumen_generacion.json</code>, para verificar que el proceso de calidad detecta exactamente lo que se sembró.</p>
+
+<h2>5. Ingesta con NiFi</h2>
+<p>El flujo <i>“Aerolinea Regional – Ingesta a raw”</i> tiene un subgrupo por fuente (20 procesadores). Todos escriben con <code>PutS3Object</code> en la ruta <code>raw/&lt;fuente&gt;/&lt;entidad&gt;/fecha_ingesta=AAAA-MM-DD/</code>:</p>
+<ul>
+  <li><b>PostgreSQL:</b> <code>QueryDatabaseTableRecord</code> con <code>actualizado_en</code> como columna de valor máximo. NiFi guarda el estado, así que cada ejecución extrae <b>solo los cambios</b>: tras la carga inicial (438 KB) aparece un archivo de unos 550 bytes cada 30 s (Figura 7).</li>
+  <li><b>MongoDB:</b> <code>GetMongo</code> toma una instantánea completa cada 30 minutos.</li>
+  <li><b>Archivo:</b> <code>ListFile</code> (con estado) y <code>FetchFile</code> ingieren solo los archivos nuevos del volumen compartido.</li>
+  <li><b>Kafka:</b> <code>ConsumeKafka</code> (grupo <code>nifi-lago-raw</code>) y <code>MergeContent</code> forman <b>micro-lotes</b> de 60 s o 4 MB en formato <code>.jsonl</code>.</li>
+</ul>
+<p>Las conexiones de falla de <code>PutS3Object</code> regresan al mismo procesador, de modo que ningún dato se pierde si MinIO no está disponible. El contenedor <code>nifi-init</code> sube el flujo, configura los secretos, habilita los servicios, valida y arranca los procesadores.</p>
+<figure><img src="../../evidencias/05_nifi_flujo_subgrupos.png" alt="NiFi"><figcaption>Figura 2. Flujo de NiFi: cuatro subgrupos y 20 procesadores en ejecución, ninguno inválido.</figcaption></figure>
+
+<h2>6. Calidad de datos</h2>
+<p>La tarea <code>procesar_calidad</code> aplica 26 reglas, cada una con identificador, fuente, acción y descripción. Hay tres acciones: <b>corregir</b> (11 reglas), <b>rechazar</b> (12, incluida V08, que deja el vuelo pendiente hasta su evento de cierre) y <b>marcar</b> (3). Curated se escribe en Parquet con compresión snappy y particiones Hive <code>anio=/mes=</code>. Cada rechazo se guarda en <code>rejected/</code> con el registro, las reglas y los motivos. Cada ejecución genera un informe JSON, que también llega al DW y al tablero.</p>
+<table>
+  <tr><th>Regla</th><th>Acción</th><th>Descripción</th><th class="n">Inyectadas</th><th class="n">Detectadas</th></tr>
+  <tr><td>V02</td><td>corregir</td><td>Código de vuelo con espacios o minúsculas</td><td class="n">27</td><td class="n">27</td></tr>
+  <tr><td>V03</td><td>corregir</td><td>Estado del vuelo con formato inconsistente</td><td class="n">25</td><td class="n">25</td></tr>
+  <tr><td>V04–V06</td><td>rechazar</td><td>Pasajeros nulos / negativos / sobre capacidad</td><td class="n">5 / 7 / 10</td><td class="n">5 / 7 / 10</td></tr>
+  <tr><td>V11</td><td>marcar</td><td>Retraso atípico (más de 120 min)</td><td class="n">natural</td><td class="n">28</td></tr>
+  <tr><td>E01</td><td>corregir</td><td>Evento duplicado (entrega al-menos-una-vez)</td><td class="n">232</td><td class="n">232</td></tr>
+  <tr><td>E02</td><td>corregir</td><td>Fecha y hora en formato alterno, normalizada a ISO-8601</td><td class="n">46</td><td class="n">46</td></tr>
+  <tr><td>E04</td><td>rechazar</td><td>Evento de un vuelo inexistente</td><td class="n">30</td><td class="n">30</td></tr>
+  <tr><td>R01 / R02</td><td>corregir</td><td>Reserva duplicada / canal mal escrito</td><td class="n">40 / 121</td><td class="n">40 / 121</td></tr>
+  <tr><td>R03 / R04</td><td>rechazar</td><td>Monto negativo / reserva huérfana</td><td class="n">121 / 25</td><td class="n">122* / 25</td></tr>
+  <tr><td>R06</td><td>marcar</td><td>Pasaporte con formato inválido</td><td class="n">176</td><td class="n">176</td></tr>
+  <tr><td>M01–M03</td><td>corr./corr./rech.</td><td>Condición mal escrita / fila duplicada / precipitación negativa</td><td class="n">40 / 8 / 6</td><td class="n">41* / 8 / 6</td></tr>
+</table>
+<p style="font-size:9pt">* Una reserva huérfana se copió de una con monto negativo, así que viola dos reglas. De forma similar, una fila duplicada copió una condición mal escrita. El catálogo completo está en <code>calidad/REGLAS_CALIDAD.md</code>.</p>
+<p><b>Idempotencia.</b> Curated es una fusión determinista por clave: gana la versión más reciente según <code>actualizado_en</code>, las filas se ordenan y cada partición se reescribe completa. Se ejecutó el proceso dos veces seguidas sobre la misma entrada y el md5 de los ETag de los 27 objetos resultantes fue idéntico. Las reservas se reconstruyen con la última instantánea completa, de modo que una supresión en la fuente se propaga.</p>
+
+<h2>7. Modelo dimensional</h2>
+<figure><img src="../img/modelo_dimensional.svg" alt="Modelo dimensional"><figcaption>Figura 3. Constelación de dos estrellas con seis dimensiones conformadas. La fecha participa con dos roles en las reservas y el clima con dos roles en los vuelos.</figcaption></figure>
+<ul>
+  <li><b>Grano:</b> <code>fact_vuelos</code> tiene una fila por operación de vuelo (<code>id_operacion</code>); <code>fact_reservas</code>, una fila por reserva.</li>
+  <li><b>Claves:</b> cada dimensión usa una clave sustituta <code>IDENTITY</code>, independiente de la natural (que se guarda como <code>UNIQUE</code>). <code>dim_fecha</code> usa AAAAMMDD. El miembro desconocido tiene clave 0, así que ninguna clave foránea queda nula.</li>
+  <li><b>SCD tipo 1</b> en ruta y aeronave. La capacidad histórica se conserva en la medida <code>asientos_ofertados</code>.</li>
+  <li><b>Medidas totalmente aditivas.</b> La ocupación, la puntualidad, el retraso promedio y la tarifa por pasajero se calculan siempre como cociente de sumas, de modo que son correctas en cualquier nivel del cubo.</li>
+  <li><b>Carga idempotente:</b> <code>INSERT … ON CONFLICT (clave natural) DO UPDATE … WHERE … IS DISTINCT FROM EXCLUDED</code>. Reejecutar un lote no cambia nada.</li>
+</ul>
+
+<h2>8. Orquestación con Airflow</h2>
+<p>El DAG <code>aerolinea_pipeline</code> se ejecuta cada 15 minutos (<code>max_active_runs=1</code>, 2 reintentos) con siete tareas:</p>
+<ol>
+  <li><code>esperar_raw</code>: sensor en modo <i>reschedule</i>.</li>
+  <li><code>procesar_calidad</code>.</li>
+  <li><code>registrar_calidad</code>.</li>
+  <li><code>cargar_dimensiones</code>.</li>
+  <li><code>cargar_hechos</code>.</li>
+  <li><code>validar_cuadre</code>: sin reintentos.</li>
+  <li><code>refrescar_cubo</code>.</li>
+</ol>
+<p><code>validar_cuadre</code> compara nueve indicadores entre curated y el DW. Si alguno difiere, la tarea falla y el cubo <b>no</b> se refresca con datos inconsistentes.</p>
+<figure><img src="../../evidencias/03_airflow_dag_grafo.png" alt="Airflow"><figcaption>Figura 4. Grafo del DAG con todas las tareas exitosas.</figcaption></figure>
+<table>
+  <tr><th>Indicador del cuadre (último lote)</th><th class="n">Curated</th><th class="n">DW</th><th>Cuadra</th></tr>
+  <tr><td>Filas de vuelos · pasajeros</td><td class="n">1 725 · 53 599</td><td class="n">1 725 · 53 599</td><td>✔</td></tr>
+  <tr><td>Minutos de retraso · cancelados</td><td class="n">35 076 · 24</td><td class="n">35 076 · 24</td><td>✔</td></tr>
+  <tr><td>Ingresos (USD) · ingresos contra reservas</td><td class="n">5 145 062.05</td><td class="n">5 145 062.05</td><td>✔</td></tr>
+  <tr><td>Filas y monto de reservas</td><td class="n">31 096 · 5 147 235.60</td><td class="n">31 096 · 5 147 235.60</td><td>✔</td></tr>
+  <tr><td>Claves desconocidas</td><td class="n">0</td><td class="n">0</td><td>✔</td></tr>
+</table>
+
+<h2>9. OLAP</h2>
+<p>La vista materializada <code>dw.mv_cubo_vuelos</code> guarda el resultado de <code>GROUP BY CUBE (mes, ruta, clima de origen, franja)</code>: las 16 combinaciones de agregación en una sola estructura. La columna <code>nivel_agregacion = GROUPING(...)</code> identifica cada subtotal, y un índice único permite el refresco concurrente (<code>REFRESH … CONCURRENTLY</code>) sin bloquear el tablero. El archivo <code>03_consultas_olap.sql</code> demuestra las operaciones OLAP:</p>
+<ul>
+  <li><code>ROLLUP</code> año → trimestre → mes y región → ruta (<i>drill-down</i>);</li>
+  <li><code>CUBE</code> ruta × clima y franja × tipo de día;</li>
+  <li><code>GROUPING SETS</code> por canal, por ruta y total;</li>
+  <li><i>slice</i> y <i>dice</i> sobre el cubo materializado;</li>
+  <li>una prueba de aditividad: el total del cubo es igual a la suma directa de la tabla de hechos.</li>
+</ul>
+<pre>SELECT r.origen_region, r.nombre_ruta, SUM(f.retraso_minutos) AS retraso,
+       ROUND(SUM(f.retraso_minutos)::numeric / NULLIF(SUM(f.vuelos_operados), 0), 1) AS promedio
+FROM dw.fact_vuelos f JOIN dw.dim_ruta r USING (ruta_key)
+GROUP BY ROLLUP (r.origen_region, r.nombre_ruta);</pre>
+
+<h2>10. Dashboard y hallazgos</h2>
+<p>El tablero <i>“Operaciones y decisiones — Aerolínea Regional”</i> tiene 15 tarjetas (5 indicadores, 8 gráficos y 2 tablas) y 3 filtros conectados a todas las tarjetas: fecha del vuelo, ruta y clima en el origen. Lo crea por API el contenedor <code>metabase-init</code>, que además ejecuta cada tarjeta para verificarla y exporta la definición a <code>dashboard/exportacion/</code>.</p>
+<figure><img src="../../evidencias/01_dashboard_completo.png" alt="Dashboard" style="width:78%;display:block;margin:0 auto"><figcaption>Figura 5. Tablero completo sin filtros.</figcaption></figure>
+<figure><img src="../../evidencias/02_dashboard_filtros_ruta_clima_fecha.png" alt="Filtros"><figcaption>Figura 6. Los tres filtros aplicados a la vez (enero–abril, LIO → SJO, lluvia): 56 vuelos con 12.7 % de puntualidad.</figcaption></figure>
+<p>Las cifras de los hallazgos corresponden al histórico del 1 de enero al 30 de abril de 2026 (1 614 vuelos, 74.2 % de ocupación, 55.0 % de puntualidad). Se reproducen aplicando ese filtro de fecha.</p>
+<table>
+  <tr><th style="width:22%">Hallazgo</th><th style="width:30%">Cifras</th><th style="width:27%">Acción recomendada</th><th>Limitación</th></tr>
+  <tr><td><b>H1 (P1).</b> Los retrasos se acumulan durante el día</td><td>Puntualidad: 70.2 % en la mañana, 38.9 % en la tarde y 4.6 % en la noche. A las 16:00, solo 10.3 %</td><td>Ampliar 15 min el tiempo en tierra desde las 12:00 y dejar un ATR 72 de reserva en SJO. Meta: 60 % o más en la tarde</td><td>No se registra la causa del retraso; validar con datos reales de rotación</td></tr>
+  <tr><td><b>H2 (P2).</b> El clima explica las cancelaciones</td><td>Tormenta: 10.3 % de cancelación frente a 0.3 % con sol (34 veces más) y 60.9 min de retraso. LIO → SJO: 35.2 % de puntualidad</td><td>Planificar con el pronóstico de Limón y adelantar RA204 cuando se espere lluvia; avisar al pasajero</td><td>El clima es diario, no por hora; 16 vuelos quedaron <i>Sin dato</i></td></tr>
+  <tr><td><b>H3 (P3).</b> La capacidad está mal distribuida</td><td>SJO → LIR: 84.1 % de ocupación. Limón: 60–65 % y 8 331 asientos vacíos. Miércoles: 64.8 %; viernes: 82.9 %; Semana Santa: 89.7 %</td><td>Dedicar el Q400 a Liberia y el ATR 42 a Limón; quitar la frecuencia de la tarde de los miércoles a Limón; reforzar LIR los viernes, domingos y en Semana Santa</td><td>No incluye la demanda no atendida ni el costo por asiento</td></tr>
+  <tr><td><b>H4 (P5).</b> Comprar tarde cuesta 48 % más</td><td>Menos de 3 días: USD 122.31 por pasajero; 30 días o más: USD 82.77. La web genera el 48.3 % de los ingresos</td><td>Tarifa anticipada en web y app solo para martes y miércoles</td><td>Sin comisión de agencias ni elasticidad; probar con un experimento A/B</td></tr>
+</table>
+<p>El detalle completo está en <code>dashboard/hoja_decisiones.md</code>.</p>
+
+<h2>11. Selección de SGBD</h2>
+<p>Cada motor cumple una función distinta, por lo que se comparó, <b>por función</b>, el motor elegido contra una alternativa real. Se usaron los mismos datos y el mismo equipo, con un benchmark propio reproducible (<code>docker compose --profile benchmark run --rm benchmark</code>, unos 52 s). Pesos de la matriz:</p>
+<ul>
+  <li>rendimiento medido: 30 %, calculado con una fórmula sobre las medianas;</li>
+  <li>modelo e integridad: 25 %;</li>
+  <li>integración: 20 %;</li>
+  <li>seguridad: 15 %;</li>
+  <li>administración: 10 %.</li>
+</ul>
+<table>
+  <tr><th>Medición propia (mediana de 7 repeticiones)</th><th class="n">Elegido</th><th class="n">Alternativa</th></tr>
+  <tr><td>Agregación ruta × mes sobre 200 000 hechos (ms): PostgreSQL vs MongoDB</td><td class="n">31.9</td><td class="n">215.8</td></tr>
+  <tr><td>Join con dimensión y subtotales (ms): <code>CUBE</code> vs <code>$lookup</code></td><td class="n">39.2</td><td class="n">4 016.4</td></tr>
+  <tr><td>Registros inválidos rechazados por el motor (de 4)</td><td class="n">4</td><td class="n">0</td></tr>
+  <tr><td>Desanidar pasajeros por nacionalidad y canal (ms): MongoDB vs JSONB</td><td class="n">33.5</td><td class="n">81.8</td></tr>
+  <tr><td>Actualizar un asiento dentro del documento (ms): MongoDB vs JSONB</td><td class="n">0.33</td><td class="n">2.17</td></tr>
+  <tr><td>Publicación de 100 000 eventos (eventos/s): Kafka (<code>acks=all</code>) vs Redis Streams</td><td class="n">585 082</td><td class="n">178 096</td></tr>
+  <tr><td>Consumo completo (eventos/s): Kafka vs Redis Streams</td><td class="n">31 352</td><td class="n">191 249</td></tr>
+</table>
+<table>
+  <tr><th>Función</th><th>Elegido</th><th class="n">Puntaje</th><th>Alternativa</th><th class="n">Puntaje</th></tr>
+  <tr><td>Fuente relacional y DW</td><td>PostgreSQL</td><td class="n"><b>4.66</b></td><td>MongoDB</td><td class="n">3.08</td></tr>
+  <tr><td>Reservas semiestructuradas</td><td>MongoDB</td><td class="n"><b>4.43</b></td><td>PostgreSQL JSONB</td><td class="n">4.03</td></tr>
+  <tr><td>Eventos en tiempo real</td><td>Kafka</td><td class="n"><b>4.05</b></td><td>Redis Streams</td><td class="n">2.83</td></tr>
+</table>
+<p>Kafka no gana en consumo bruto. Sí gana en lo que esta función exige: durabilidad en disco con retención, relectura por varios grupos de consumidores e integración nativa con NiFi. La diferencia entre MongoDB y JSONB es moderada; JSONB sería viable si se quisiera operar un motor menos. El detalle está en <code>seleccion_sgbd/matriz_seleccion.md</code>.</p>
+
+<h2>12. Seguridad y Ley 8968</h2>
+<p>Los datos se clasifican en cuatro niveles: Público, Interno, Confidencial (seudónimos) y Restringido (identificadores personales: nombre, pasaporte, fecha de nacimiento, correo, teléfono y licencia). Los datos restringidos <b>solo existen en las fuentes y en raw</b>. Nunca llegan a curated, al DW ni a Metabase.</p>
+<table>
+  <tr><th>Control</th><th>Implementación</th></tr>
+  <tr><td>Mínimo privilegio en PostgreSQL</td><td>Roles de grupo y usuarios por servicio. NiFi solo lee (y no puede leer las columnas de nombre ni licencia de los tripulantes); el ETL no tiene <code>DELETE</code> ni DDL y refresca el cubo mediante una función <code>SECURITY DEFINER</code>; Metabase solo accede al esquema <code>bi</code></td></tr>
+  <tr><td>Mínimo privilegio en MongoDB y MinIO</td><td>Roles personalizados. El analista solo puede leer la vista enmascarada. Cada zona del lago tiene su usuario: NiFi solo escribe en raw, el ETL no puede modificar raw y el analista no puede leer raw</td></tr>
+  <tr><td>Enmascaramiento</td><td>Vistas protegidas: iniciales con <code>***</code>, solo los últimos 3 caracteres del pasaporte, solo el año de nacimiento y licencia enmascarada</td></tr>
+  <tr><td>Seudonimización y minimización</td><td>El pasaporte pasa por HMAC-SHA256 con una sal secreta; el resto de los campos personales se elimina en curated</td></tr>
+  <tr><td>Verificación</td><td><b>30 de 30 pruebas</b> con el resultado esperado (permitido o denegado) en <code>seguridad/resultados_pruebas_seguridad.md</code></td></tr>
+</table>
+<p>Se documenta el cumplimiento de los artículos 4 (autodeterminación), 5 (consentimiento), 6 (calidad y conservación limitada), 7 (supresión), 9 (categorías), 10 (seguridad), 11 (confidencialidad), 14 (transferencia) y 21 (inscripción ante la PRODHAB) en <code>seguridad/clasificacion_datos.md</code>.</p>
+
+<h2>13. Respaldo, restauración y retención</h2>
+<p>El servicio <code>respaldo</code> usa una imagen con el cliente PostgreSQL 16 y las herramientas de MongoDB 7. El respaldo funciona así:</p>
+<ul>
+  <li><code>pg_dump</code> en formato custom del DW y de la fuente OLTP, más <code>mongodump</code>, con un usuario de solo lectura.</li>
+  <li>El volcado del DW usa una instantánea exportada (<code>pg_export_snapshot</code>). En esa misma instantánea se calcula la huella de las 10 tablas (filas y md5 del contenido).</li>
+</ul>
+<p>La restauración verifica <code>SHA256SUMS</code>, restaura en bases nuevas y compara las huellas. Se probó con estos resultados:</p>
+<ul>
+  <li>respaldo en 2.6 s;</li>
+  <li>restauración verificada en 3.1 s (10/10 tablas idénticas y 32 585/32 585 documentos);</li>
+  <li>un archivo alterado en un byte fue <b>rechazado</b>;</li>
+  <li>la purga eliminó un respaldo con más de 30 días.</li>
+</ul>
+<table>
+  <tr><th>Zona</th><th class="n">Retención</th><th>Mecanismo automático</th></tr>
+  <tr><td>Kafka</td><td class="n">7 días</td><td><code>retention.ms</code> del tópico</td></tr>
+  <tr><td>raw (datos personales)</td><td class="n">30 días</td><td>Regla ILM de MinIO</td></tr>
+  <tr><td>curated (versiones anteriores) · reportes</td><td class="n">30 · 365 días</td><td>ILM de versiones no vigentes · ILM por prefijo</td></tr>
+  <tr><td>rejected</td><td class="n">60 días</td><td>Regla ILM de MinIO</td></tr>
+  <tr><td>Respaldos</td><td class="n">30 días</td><td><code>respaldo.sh purgar</code></td></tr>
+</table>
+
+<h2>14. Reproducibilidad</h2>
+<p>El único requisito es Docker Compose v2. Los contenedores de inicialización configuran MinIO (buckets, políticas, usuarios e ILM), NiFi (flujo, secretos y arranque) y Metabase (configuración inicial, conexión y tablero). Se midió un arranque real desde cero (<code>down -v</code> seguido de <code>up -d --build</code>, con volúmenes nuevos):</p>
+<table>
+  <tr><th>Hito</th><th class="n">Tiempo</th></tr>
+  <tr><td>7 servicios en estado <i>healthy</i>; <code>minio-init</code> y <code>nifi-init</code> terminados</td><td class="n">51 s</td></tr>
+  <tr><td>Tablero de Metabase creado y verificado</td><td class="n">59 s</td></tr>
+  <tr><td>Primera ejecución del DAG en <i>success</i> (raw → curated → DW → cubo)</td><td class="n">118 s</td></tr>
+</table>
+<p>En un equipo nuevo hay que sumar la descarga de unos 2.8 GB de imágenes. El README incluye los pasos, los accesos, los comandos de demostración y una tabla de solución de problemas.</p>
+<figure><img src="../../evidencias/07_minio_raw_vuelos.png" alt="MinIO raw"><figcaption>Figura 7. Extracción incremental en raw: una carga inicial y luego archivos de unos 550 bytes cada 30 s, solo con los vuelos nuevos o modificados.</figcaption></figure>
+
+<h2>15. Limitaciones y trabajo futuro</h2>
+<ul>
+  <li><b>Datos sintéticos:</b> las relaciones encontradas son las que se modelaron, así que las acciones deben validarse con datos reales.</li>
+  <li><b>Un solo nodo por motor:</b> no se evaluaron réplicas, <i>sharding</i> ni varios brokers.</li>
+  <li><b>Seguridad para producción:</b> TLS en todas las conexiones, cifrado en reposo en MinIO (SSE-KMS), un gestor de secretos y auditoría centralizada.</li>
+  <li><b>Modelo:</b> SCD tipo 2 si se requiere historia de atributos; incorporar los costos por asiento para evaluar la rentabilidad de las rutas.</li>
+  <li><b>Clima:</b> datos por hora (METAR) para relacionar mejor las tormentas de la tarde con los retrasos.</li>
+</ul>
+
+<h2>16. Anexo: mapa de entregables</h2>
+<table>
+  <tr><th>Entregable</th><th>Ubicación en el repositorio</th></tr>
+  <tr><td>Generador y fuentes</td><td><code>fuentes/</code>, <code>streaming/productor.py</code></td></tr>
+  <tr><td>Flujo de NiFi</td><td><code>nifi/flujo_aerolinea.json</code>, <code>init/nifi/</code></td></tr>
+  <tr><td>Calidad</td><td><code>calidad/calidad.py</code>, <code>calidad/REGLAS_CALIDAD.md</code></td></tr>
+  <tr><td>DW, cubo y consultas OLAP</td><td><code>data_warehouse/</code>, <code>data_warehouse/MODELO_DIMENSIONAL.md</code></td></tr>
+  <tr><td>DAG</td><td><code>airflow/dags/aerolinea_dag.py</code></td></tr>
+  <tr><td>Dashboard y hoja de decisiones</td><td><code>dashboard/</code>, <code>dashboard/hoja_decisiones.md</code></td></tr>
+  <tr><td>Matriz de SGBD y benchmark</td><td><code>seleccion_sgbd/</code></td></tr>
+  <tr><td>Seguridad, respaldo y retención</td><td><code>seguridad/</code></td></tr>
+  <tr><td>Evidencias (capturas)</td><td><code>evidencias/</code></td></tr>
+</table>
+
+</body>
+</html>

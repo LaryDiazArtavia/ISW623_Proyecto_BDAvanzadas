@@ -1,0 +1,38 @@
+{
+  "semilla": 3205,
+  "periodo": [
+    "2026-01-01",
+    "2026-04-30"
+  ],
+  "conteos": {
+    "aeropuertos": 6,
+    "rutas": 10,
+    "aeronaves": 6,
+    "tripulantes": 24,
+    "vuelos": 1644,
+    "reservas": 30782,
+    "pasajeros_en_reservas": 54923,
+    "registros_meteorologicos": 725,
+    "eventos_kafka": 7510
+  },
+  "anomalias_inyectadas": {
+    "csv_condicion_formato": 40,
+    "csv_fila_duplicada": 8,
+    "csv_precipitacion_negativa": 6,
+    "csv_registro_faltante": 3,
+    "kafka_evento_duplicado": 232,
+    "kafka_evento_vuelo_inexistente": 30,
+    "kafka_ts_formato_alterno": 46,
+    "kafka_vuelo_sin_evento_cierre": 8,
+    "mongo_canal_formato": 121,
+    "mongo_monto_negativo": 121,
+    "mongo_pasaporte_invalido": 176,
+    "mongo_reserva_duplicada": 40,
+    "mongo_reserva_huerfana": 25,
+    "pg_codigo_vuelo_formato": 27,
+    "pg_estado_formato": 25,
+    "pg_pasajeros_negativos": 7,
+    "pg_pasajeros_nulos": 5,
+    "pg_pasajeros_sobre_capacidad": 10
+  }
+}

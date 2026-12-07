@@ -1,0 +1,113 @@
+{
+  "cache_invalidated_at": null,
+  "description": null,
+  "archived": false,
+  "collection_position": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "initially_published_at": null,
+  "can_write": true,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 3,
+  "query_type": "native",
+  "name": "P4. Evolución semanal: pasajeros e ingresos",
+  "last_query_start": "2026-12-04T04:32:53.515546Z",
+  "dashboard_count": 1,
+  "type": "question",
+  "average_query_time": 30.0,
+  "creator_id": 1,
+  "moderation_reviews": [],
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "database": 2,
+    "type": "native",
+    "native": {
+      "query": "SELECT DATE_TRUNC('week', fecha)::date AS semana,\n       SUM(pasajeros) AS pasajeros, SUM(ingresos_usd) AS ingresos_usd\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY 1 ORDER BY 1",
+      "template-tags": {
+        "fecha": {
+          "id": "evolucion_fecha",
+          "name": "fecha",
+          "display-name": "Fecha del vuelo",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            115,
+            null
+          ],
+          "widget-type": "date/all-options"
+        },
+        "ruta": {
+          "id": "evolucion_ruta",
+          "name": "ruta",
+          "display-name": "Ruta",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            128,
+            null
+          ],
+          "widget-type": "string/="
+        },
+        "clima": {
+          "id": "evolucion_clima",
+          "name": "clima",
+          "display-name": "Clima en el origen",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            108,
+            null
+          ],
+          "widget-type": "string/="
+        }
+      }
+    }
+  },
+  "id": 82,
+  "parameter_mappings": [],
+  "display": "line",
+  "entity_id": "lp5bqfELo8z06Ir6pjNeM",
+  "collection_preview": true,
+  "visualization_settings": {
+    "graph.dimensions": [
+      "semana"
+    ],
+    "graph.x_axis.title_text": "Semana",
+    "series_settings": {
+      "ingresos_usd": {
+        "axis": "right",
+        "title": "Ingresos (USD)"
+      },
+      "pasajeros": {
+        "title": "Pasajeros"
+      }
+    },
+    "graph.metrics": [
+      "pasajeros",
+      "ingresos_usd"
+    ]
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Dashboard del proyecto ISW-623 (Grupo 5)",
+    "archived": false,
+    "slug": "aerolinea_regional",
+    "name": "Aerolínea Regional",
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 3,
+    "entity_id": "joMkYnEzoW-F9Am8ub73u",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-04T04:18:07.524739Z"
+  },
+  "metabase_version": "v0.50.26 (5a65f46)",
+  "parameters": [],
+  "parameter_usage_count": 0,
+  "public_uuid": null
+}

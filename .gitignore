@@ -1,13 +1,17 @@
+# Credenciales locales (usar .env.example como plantilla)
 .env
 .env.*
 !.env.example
 
+# Respaldos: contienen datos personales de la fuente (ver seguridad/politica_retencion.md)
 seguridad/respaldos/archivos/
 
+# Python
 __pycache__/
 *.pyc
-
-.vscode/
-
 .venv/
-seleccion_sgbd/pruebas/docker-compose.pruebas.yml
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store

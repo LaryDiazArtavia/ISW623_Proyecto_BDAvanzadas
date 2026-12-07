@@ -1,0 +1,93 @@
+{
+  "cache_invalidated_at": null,
+  "description": null,
+  "archived": false,
+  "collection_position": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "initially_published_at": null,
+  "can_write": true,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 3,
+  "query_type": "native",
+  "name": "P5. Tarifa por pasajero según anticipación de la compra",
+  "last_query_start": "2026-12-04T04:32:53.635798Z",
+  "dashboard_count": 1,
+  "type": "question",
+  "average_query_time": 38.0,
+  "creator_id": 1,
+  "moderation_reviews": [],
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "database": 2,
+    "type": "native",
+    "native": {
+      "query": "SELECT rango_anticipacion, SUM(cantidad_reservas) AS reservas,\n       ROUND(SUM(monto_usd) / NULLIF(SUM(pasajeros), 0), 2) AS tarifa_por_pasajero\nFROM bi.reservas WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] AND estado <> 'cancelada'\nGROUP BY rango_anticipacion ORDER BY rango_anticipacion",
+      "template-tags": {
+        "fecha": {
+          "id": "anticipacion_fecha",
+          "name": "fecha",
+          "display-name": "Fecha del vuelo",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            102,
+            null
+          ],
+          "widget-type": "date/all-options"
+        },
+        "ruta": {
+          "id": "anticipacion_ruta",
+          "name": "ruta",
+          "display-name": "Ruta",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            103,
+            null
+          ],
+          "widget-type": "string/="
+        }
+      }
+    }
+  },
+  "id": 85,
+  "parameter_mappings": [],
+  "display": "bar",
+  "entity_id": "6BsvFLoqhlQ0aGOTy0AjE",
+  "collection_preview": true,
+  "visualization_settings": {
+    "graph.dimensions": [
+      "rango_anticipacion"
+    ],
+    "graph.show_values": true,
+    "graph.x_axis.title_text": "Anticipación de la compra",
+    "graph.y_axis.title_text": "Tarifa por pasajero (USD)",
+    "graph.metrics": [
+      "tarifa_por_pasajero"
+    ]
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Dashboard del proyecto ISW-623 (Grupo 5)",
+    "archived": false,
+    "slug": "aerolinea_regional",
+    "name": "Aerolínea Regional",
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 3,
+    "entity_id": "joMkYnEzoW-F9Am8ub73u",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-04T04:18:07.524739Z"
+  },
+  "metabase_version": "v0.50.26 (5a65f46)",
+  "parameters": [],
+  "parameter_usage_count": 0,
+  "public_uuid": null
+}

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Carlito, 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .col { font-size: 13px; font-weight: 700; fill: #4a5568; letter-spacing: .08em; }
+      .box { fill: #fff; stroke: #cbd5e0; stroke-width: 1.2; }
+      .t { font-size: 15px; font-weight: 700; fill: #1a202c; }
+      .s { font-size: 12px; fill: #4a5568; }
+      .m { font-size: 11px; fill: #4a5568; font-family: 'DejaVu Sans Mono', monospace; }
+      .ln { stroke: #4a5568; stroke-width: 1.4; fill: none; marker-end: url(#f); }
+      .lnd { stroke: #a0aec0; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; marker-end: url(#f); }
+      .lbl { font-size: 11px; fill: #2d3748; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#fafafa"/>
+
+  <!-- encabezados de columna -->
+  <text class="col" x="30" y="32">FUENTES</text>
+  <text class="col" x="268" y="32">INGESTA</text>
+  <text class="col" x="468" y="32">LAGO DE DATOS · MinIO</text>
+  <text class="col" x="742" y="32">ORQUESTACIÓN Y DW</text>
+  <text class="col" x="1030" y="32">CONSUMO</text>
+  <line x1="20" y1="42" x2="1180" y2="42" stroke="#e2e8f0"/>
+
+  <!-- fuentes -->
+  <g>
+    <rect class="box" x="20" y="60" width="200" height="74" rx="6" style="stroke:#3b6ea5"/>
+    <rect x="20" y="60" width="5" height="74" fill="#3b6ea5"/>
+    <text class="t" x="36" y="84">PostgreSQL 16</text>
+    <text class="s" x="36" y="103">aerolinea_oltp · 5 tablas</text>
+    <text class="s" x="36" y="120">relacionadas (FK)</text>
+
+    <rect class="box" x="20" y="150" width="200" height="74" rx="6" style="stroke:#3d8b5a"/>
+    <rect x="20" y="150" width="5" height="74" fill="#3d8b5a"/>
+    <text class="t" x="36" y="174">MongoDB 7</text>
+    <text class="s" x="36" y="193">reservas con arreglo</text>
+    <text class="s" x="36" y="210">de pasajeros (datos personales)</text>
+
+    <rect class="box" x="20" y="240" width="200" height="74" rx="6" style="stroke:#b7791f"/>
+    <rect x="20" y="240" width="5" height="74" fill="#b7791f"/>
+    <text class="t" x="36" y="264">Archivo CSV</text>
+    <text class="s" x="36" y="283">meteorología diaria</text>
+    <text class="s" x="36" y="300">por aeropuerto</text>
+
+    <rect class="box" x="20" y="330" width="200" height="74" rx="6" style="stroke:#9b4d96"/>
+    <rect x="20" y="330" width="5" height="74" fill="#9b4d96"/>
+    <text class="t" x="36" y="354">Kafka 3.8 (KRaft)</text>
+    <text class="s" x="36" y="373">tópico vuelos.eventos</text>
+    <text class="s" x="36" y="390">3 particiones · 7 días</text>
+  </g>
+
+  <!-- productor -->
+  <rect x="20" y="440" width="200" height="88" rx="6" fill="#edf2f7" stroke="#a0aec0" stroke-dasharray="4 3"/>
+  <text class="t" x="34" y="464">Simulador en vivo</text>
+  <text class="s" x="34" y="483">contenedor productor</text>
+  <text class="s" x="34" y="500">1 vuelo cada 20 s → escribe</text>
+  <text class="s" x="34" y="517">en las 4 fuentes</text>
+  <path class="lnd" d="M120,440 L120,410"/>
+
+  <!-- NiFi -->
+  <rect class="box" x="255" y="60" width="175" height="344" rx="6" style="stroke:#2c5282;stroke-width:1.6"/>
+  <text class="t" x="270" y="84">Apache NiFi 2.0</text>
+  <text class="s" x="270" y="101">HTTPS · flujo versionado</text>
+  <text class="m" x="270" y="132">QueryDatabase-</text>
+  <text class="m" x="270" y="146">TableRecord</text>
+  <text class="s" x="270" y="162">incremental: actualizado_en</text>
+  <text class="m" x="270" y="196">GetMongo</text>
+  <text class="s" x="270" y="212">instantánea cada 30 min</text>
+  <text class="m" x="270" y="270">ListFile → FetchFile</text>
+  <text class="s" x="270" y="286">archivos nuevos</text>
+  <text class="m" x="270" y="342">ConsumeKafka →</text>
+  <text class="m" x="270" y="356">MergeContent</text>
+  <text class="s" x="270" y="372">micro-lotes 60 s / 4 MB</text>
+  <text class="m" x="270" y="394">→ PutS3Object</text>
+
+  <path class="ln" d="M220,97 L253,97"/>
+  <path class="ln" d="M220,187 L253,187"/>
+  <path class="ln" d="M220,277 L253,277"/>
+  <path class="ln" d="M220,367 L253,367"/>
+
+  <!-- MinIO -->
+  <rect class="box" x="465" y="60" width="240" height="110" rx="6" style="stroke:#c53030"/>
+  <text class="t" x="480" y="84">raw/</text>
+  <text class="s" x="525" y="84">copia fiel · 30 días</text>
+  <text class="m" x="480" y="106">&lt;fuente&gt;/&lt;entidad&gt;/</text>
+  <text class="m" x="480" y="121">fecha_ingesta=AAAA-MM-DD/</text>
+  <text class="s" x="480" y="142">nivel Restringido (datos personales)</text>
+  <text class="s" x="480" y="158">escribe nifi-ingesta · lee etl-airflow</text>
+
+  <rect class="box" x="465" y="215" width="240" height="96" rx="6" style="stroke:#2f855a"/>
+  <text class="t" x="480" y="239">curated/</text>
+  <text class="s" x="545" y="239">Parquet · versionado</text>
+  <text class="m" x="480" y="261">&lt;entidad&gt;/anio=AAAA/mes=MM/</text>
+  <text class="s" x="480" y="281">seudonimizado (HMAC) · reportes/</text>
+  <text class="s" x="480" y="298">de calidad 365 días</text>
+
+  <rect class="box" x="465" y="330" width="240" height="74" rx="6" style="stroke:#b7791f"/>
+  <text class="t" x="480" y="354">rejected/</text>
+  <text class="s" x="548" y="354">60 días</text>
+  <text class="s" x="480" y="373">registro + reglas + motivos</text>
+  <text class="s" x="480" y="390">(sin datos personales)</text>
+
+  <path class="ln" d="M430,115 L463,115"/>
+  <text class="lbl" x="433" y="108">S3</text>
+
+  <!-- Airflow -->
+  <rect class="box" x="740" y="60" width="250" height="250" rx="6" style="stroke:#2b6cb0;stroke-width:1.6"/>
+  <text class="t" x="755" y="84">Airflow 2.10 · cada 15 min</text>
+  <text class="s" x="755" y="101">DAG aerolinea_pipeline (7 tareas)</text>
+  <g class="m">
+    <text x="760" y="128">1 esperar_raw</text>
+    <text x="760" y="148">2 procesar_calidad (26 reglas)</text>
+    <text x="760" y="168">3 registrar_calidad</text>
+    <text x="760" y="188">4 cargar_dimensiones</text>
+    <text x="760" y="208">5 cargar_hechos (upsert)</text>
+    <text x="760" y="228">6 validar_cuadre (9 indic.)</text>
+    <text x="760" y="248">7 refrescar_cubo</text>
+  </g>
+  <text class="s" x="755" y="280">idempotente · lote = airflow_&lt;ts&gt;</text>
+  <text class="s" x="755" y="297">falla si curated ≠ DW</text>
+
+  <path class="ln" d="M705,115 L738,115"/>
+  <text class="lbl" x="710" y="108">lee</text>
+  <path class="ln" d="M740,263 L707,263"/>
+  <text class="lbl" x="709" y="256">escribe</text>
+  <path class="ln" d="M740,295 L724,295 L724,367 L707,367"/>
+
+  <!-- DW -->
+  <rect class="box" x="740" y="340" width="250" height="188" rx="6" style="stroke:#3b6ea5;stroke-width:1.6"/>
+  <text class="t" x="755" y="364">PostgreSQL · aerolinea_dw</text>
+  <text class="s" x="755" y="386">dw: fact_vuelos, fact_reservas</text>
+  <text class="s" x="755" y="403">6 dimensiones conformadas</text>
+  <text class="s" x="755" y="425">mv_cubo_vuelos (CUBE 4 dim.)</text>
+  <text class="s" x="755" y="442">mv_resumen_mensual_ruta</text>
+  <text class="s" x="755" y="464">control_cargas · calidad_resultados</text>
+  <text class="s" x="755" y="486">bi: vistas para Metabase</text>
+  <text class="s" x="755" y="508">(sin columnas personales)</text>
+  <path class="ln" d="M865,310 L865,338"/>
+
+  <!-- Metabase -->
+  <rect class="box" x="1025" y="340" width="155" height="188" rx="6" style="stroke:#509ee3;stroke-width:1.6"/>
+  <text class="t" x="1040" y="364">Metabase 0.50</text>
+  <text class="s" x="1040" y="386">15 tarjetas</text>
+  <text class="s" x="1040" y="403">3 filtros</text>
+  <text class="s" x="1040" y="420">fecha · ruta · clima</text>
+  <text class="s" x="1040" y="446">usr_metabase:</text>
+  <text class="s" x="1040" y="463">solo esquema bi</text>
+  <path class="ln" d="M990,434 L1023,434"/>
+
+  <rect x="1025" y="60" width="155" height="96" rx="6" fill="#fff" stroke="#cbd5e0"/>
+  <text class="t" x="1040" y="84">Hoja de</text>
+  <text class="t" x="1040" y="102">decisiones</text>
+  <text class="s" x="1040" y="122">4 hallazgos con</text>
+  <text class="s" x="1040" y="139">acción y limitación</text>
+  <path class="lnd" d="M1102,340 L1102,158"/>
+
+  <!-- seguridad transversal -->
+  <rect x="255" y="560" width="925" height="62" rx="6" fill="#fff5f5" stroke="#feb2b2"/>
+  <text class="t" x="270" y="584">Seguridad transversal</text>
+  <text class="s" x="270" y="604">Roles de mínimo privilegio en PostgreSQL, MongoDB y MinIO (30/30 pruebas) · vistas enmascaradas · privilegios por columna ·</text>
+  <text class="s" x="270" y="619">seudonimización HMAC · Ley 8968 · respaldo pg_dump + mongodump con SHA-256 y restauración verificada · retención automática ILM</text>
+</svg>

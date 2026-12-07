@@ -1,0 +1,115 @@
+{
+  "cache_invalidated_at": null,
+  "description": null,
+  "archived": false,
+  "collection_position": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "initially_published_at": null,
+  "can_write": true,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 3,
+  "query_type": "native",
+  "name": "P1. Retraso promedio según la hora de salida programada",
+  "last_query_start": "2026-12-04T04:32:53.372699Z",
+  "dashboard_count": 1,
+  "type": "question",
+  "average_query_time": 27.0,
+  "creator_id": 1,
+  "moderation_reviews": [],
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "database": 2,
+    "type": "native",
+    "native": {
+      "query": "SELECT LPAD(hora_salida::text, 2, '0') || ':00' AS hora,\n       ROUND(SUM(retraso_minutos)::numeric / NULLIF(SUM(vuelos_operados), 0), 1) AS retraso_promedio_min,\n       ROUND(100.0 * SUM(vuelos_puntuales) / NULLIF(SUM(vuelos_operados), 0), 1) AS puntualidad_pct\nFROM bi.vuelos WHERE 1 = 1 [[AND {{fecha}}]] [[AND {{ruta}}]] [[AND {{clima}}]]\nGROUP BY hora_salida ORDER BY hora_salida",
+      "template-tags": {
+        "fecha": {
+          "id": "hora_retraso_fecha",
+          "name": "fecha",
+          "display-name": "Fecha del vuelo",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            115,
+            null
+          ],
+          "widget-type": "date/all-options"
+        },
+        "ruta": {
+          "id": "hora_retraso_ruta",
+          "name": "ruta",
+          "display-name": "Ruta",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            128,
+            null
+          ],
+          "widget-type": "string/="
+        },
+        "clima": {
+          "id": "hora_retraso_clima",
+          "name": "clima",
+          "display-name": "Clima en el origen",
+          "type": "dimension",
+          "dimension": [
+            "field",
+            108,
+            null
+          ],
+          "widget-type": "string/="
+        }
+      }
+    }
+  },
+  "id": 78,
+  "parameter_mappings": [],
+  "display": "combo",
+  "entity_id": "BbPznKCa0m5KerEiyAarM",
+  "collection_preview": true,
+  "visualization_settings": {
+    "graph.dimensions": [
+      "hora"
+    ],
+    "series_settings": {
+      "retraso_promedio_min": {
+        "display": "bar",
+        "title": "Retraso promedio (min)"
+      },
+      "puntualidad_pct": {
+        "display": "line",
+        "axis": "right",
+        "title": "Puntualidad (%)"
+      }
+    },
+    "graph.x_axis.title_text": "Hora de salida programada",
+    "graph.metrics": [
+      "retraso_promedio_min",
+      "puntualidad_pct"
+    ]
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Dashboard del proyecto ISW-623 (Grupo 5)",
+    "archived": false,
+    "slug": "aerolinea_regional",
+    "name": "Aerolínea Regional",
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 3,
+    "entity_id": "joMkYnEzoW-F9Am8ub73u",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-04T04:18:07.524739Z"
+  },
+  "metabase_version": "v0.50.26 (5a65f46)",
+  "parameters": [],
+  "parameter_usage_count": 0,
+  "public_uuid": null
+}

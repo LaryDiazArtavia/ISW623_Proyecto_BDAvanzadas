@@ -1,159 +1,184 @@
-# ISW623_Proyecto_BDAvanzadas
+# Plataforma de datos — Aerolínea Regional (ISW-623, Grupo 5)
 
-## Descripción
+Proyecto final del curso **ISW-623 Bases de Datos Avanzadas**, Universidad Técnica Nacional, Sede San Carlos.
 
-Proyecto Final del curso ISW-623 Base de Datos Avanzadas de la Universidad Técnica Nacional, Sede San Carlos.
+**Integrantes:** Byron Josué Bolaños Zamora · Kristel Yuridia Bravo Rivera · Lary Fabiana Díaz Artavia · Marypaz López Sánchez
 
-El proyecto desarrolla una plataforma de datos para una aerolínea regional, integrando diferentes fuentes de información, procesamiento de datos, análisis y visualización para apoyar decisiones operativas.
+La plataforma es completa, reproducible con un solo comando y ayuda a una aerolínea regional costarricense a decidir sobre retrasos, clima, capacidad y canales de venta:
 
-## Tecnologías utilizadas
+- integra **cuatro fuentes** (PostgreSQL, MongoDB, un archivo CSV y streaming en Kafka);
+- las ingiere con **NiFi** a un lago de datos en **MinIO** (raw → curated / rejected);
+- aplica **26 reglas de calidad**;
+- carga un **data warehouse en estrella** con **Airflow**;
+- expone un **cubo OLAP** y un **dashboard en Metabase**.
 
-- PostgreSQL 16
-- MongoDB 7
-- Apache Kafka 3.8.0
-- Metabase 0.50.26
-- Docker y Docker Compose
-- Python
+---
 
-La plataforma completa también contempla Apache NiFi, MinIO y Apache Airflow.
+## 1. Arquitectura
 
-## Estructura actual
+![Arquitectura de la plataforma](informes/img/arquitectura.svg)
 
-### seleccion_sgbd/
+El modelo dimensional está en [`informes/img/modelo_dimensional.svg`](informes/img/modelo_dimensional.svg) y se describe en [`data_warehouse/MODELO_DIMENSIONAL.md`](data_warehouse/MODELO_DIMENSIONAL.md).
 
-Contiene las pruebas de rendimiento de PostgreSQL, MongoDB y Kafka, sus resultados y la matriz ponderada de selección.
+| Capa | Tecnología | Versión |
+|---|---|---|
+| Fuente relacional y DW | PostgreSQL | 16 |
+| Fuente semiestructurada | MongoDB | 7 |
+| Streaming | Apache Kafka (KRaft, sin ZooKeeper) | 3.8 |
+| Ingesta | Apache NiFi | 2.0.0 |
+| Lago de datos | MinIO (S3) | — |
+| Orquestación | Apache Airflow (LocalExecutor) | 2.10.2 |
+| BI | Metabase | 0.50.26 |
+| Procesamiento | Python 3.11 (pyarrow, boto3, psycopg) | — |
 
-El archivo `seleccion_sgbd/pruebas/docker-compose.portable.yml` permite preparar un entorno independiente para realizar pruebas.
+## 2. Requisitos
 
-### seguridad/
+- Docker Engine 24 o superior con Docker Compose v2.
+- **8 GB de RAM libres** como mínimo (NiFi, Airflow y Metabase son los más pesados) y unos 6 GB de disco para las imágenes.
+- Puertos libres: 3000, 5433, 8088, 8443, 9000, 9001, 9092 y 27018.
 
-Contiene la clasificación de datos, la política de retención, los roles y permisos, las pruebas de enmascarado de pasajeros y los procedimientos de respaldo y restauración.
+## 3. Puesta en marcha desde cero
 
-### dashboard/
-
-Contiene:
-
-- `datos_dashboard.sql`: creación de datos sintéticos para las visualizaciones.
-- `hoja_decisiones.md`: hallazgos, recomendaciones y limitaciones.
-- `exportacion/`: configuración JSON del dashboard y sus cinco preguntas.
-- `restaurar_metabase.py`: script para reconstruir las preguntas y el dashboard mediante la API de Metabase.
-- `docker-compose.metabase-final-test.yml`: configuración utilizada para probar la restauración desde cero.
-
-## Dashboard de operaciones
-
-El dashboard incluye cinco visualizaciones:
-
-1. Retrasos acumulados por ruta.
-2. Retrasos acumulados por hora.
-3. Ocupación promedio por ruta.
-4. Retraso promedio según el clima.
-5. Cantidad de vuelos por ruta.
-
-Dispone de dos filtros: Ruta y Fecha.
-
-Las visualizaciones fueron desarrolladas utilizando 1000 vuelos sintéticos almacenados en PostgreSQL.
-
-## Restauración de Metabase
-
-El procedimiento de restauración se probó con Metabase 0.50.26.
-
-Requisitos:
-
-- Una instalación de Metabase configurada.
-- Una conexión PostgreSQL con el nombre `Aerolínea Regional`.
-- La tabla `dashboard_pruebas.vuelos` disponible.
-- Los seis archivos JSON de `dashboard/exportacion/`.
-
-Desde la raíz del repositorio:
-
-```powershell
-python .\dashboard\restaurar_metabase.py --url http://localhost:3003
+```bash
+git clone <repositorio> && cd ISW623_Proyecto_Final_Grupo5
+cp .env.example .env          # opcional: sin .env se usan los mismos valores por defecto
+docker compose up -d --build
 ```
 
-El script solicita las credenciales del Metabase de destino y detecta los identificadores de la base de datos, tabla y campos.
+No hay ningún paso manual. Los contenedores `minio-init`, `nifi-init` y `metabase-init` configuran todo de forma automática:
 
-La prueba de restauración desde cero permitió reconstruir los cinco gráficos y ambos filtros.
+- buckets, políticas y usuarios de MinIO;
+- importación del flujo de NiFi y arranque de sus 20 procesadores;
+- dashboard de Metabase.
 
-El script está restringido a instalaciones locales y protege el puerto 3001, utilizado durante el desarrollo para el dashboard original.
+La base de datos y MongoDB se inicializan con sus scripts de `init/`.
 
-El puerto 3003 es un ejemplo de prueba; para otro entorno local debe utilizarse el puerto correspondiente.
+### Tiempos medidos (arranque desde cero)
 
-## Seguridad
+Medición real del 2026-12-03: `docker compose down -v` y luego `docker compose up -d --build`, con volúmenes nuevos. Equipo: Linux, Docker 29.7, imágenes ya descargadas.
 
-Se implementaron y probaron:
+| Hito | Tiempo desde el `up` |
+|---|---:|
+| `up -d --build` devuelve el control; PostgreSQL, MongoDB, Kafka, MinIO, NiFi, Airflow y Metabase en estado *healthy*; `minio-init` y `nifi-init` terminados (exit 0) | **51 s** |
+| `metabase-init` terminado: dashboard con 15 tarjetas y 3 filtros creado y verificado | **59 s** |
+| Primera ejecución completa del DAG (`success`): raw → curated → DW → cubo, con el cuadre validado | **118 s** |
 
-- Roles y permisos con mínimo privilegio en PostgreSQL.
-- Restricción de modificaciones para usuarios de consulta.
-- Enmascarado de nombres y pasaportes en MongoDB.
-- Restricciones de acceso a información personal.
-- Respaldo y restauración de PostgreSQL con comprobación mediante checksum.
+**Primera vez en un equipo nuevo:** hay que sumar la descarga de las imágenes, unos 2.8 GB (NiFi pesa 1.1 GB). Con 100 Mbps son unos 4 minutos adicionales.
 
-También se documentaron la clasificación de datos, las consideraciones de la Ley N.º 8968 de Costa Rica y la política de retención.
+Desde ese momento el simulador agrega un vuelo cada 20 segundos, NiFi lo ingiere de forma incremental y el DAG lo carga cada 15 minutos.
 
+### Verificar que todo funciona
 
-## Estado del proyecto
+```bash
+docker compose ps                                                   # todos "healthy"; los *-init en "exited (0)"
+docker compose exec airflow airflow dags list-runs -d aerolinea_pipeline   # ejecuciones en "success"
+docker compose --profile pruebas run --rm pruebas-seguridad         # 30/30 pruebas de seguridad
+```
 
-### Componentes desarrollados por Lary
+### Detener y limpiar
 
-- Selección de SGBD mediante matriz ponderada y pruebas de rendimiento.
-- Seguridad en PostgreSQL y MongoDB, incluyendo roles, permisos y enmascarado.
-- Respaldo y restauración de PostgreSQL con verificación SHA-256.
-- Clasificación de datos, Ley N.º 8968 y política de retención.
-- Dashboard de Metabase con cinco gráficos, dos filtros y hoja de decisiones.
-- Data Warehouse dimensional con cuatro dimensiones y una tabla de hechos.
-- Identificador único de operación y hora de salida de vuelos.
-- Carga de prueba idempotente con 1000 vuelos sintéticos.
-- Consultas OLAP mediante ROLLUP y CUBE.
-- Vista materializada con totales validados.
-- Contrato de datos para la integración posterior.
+```bash
+docker compose down        # conserva los datos (volúmenes)
+docker compose down -v     # borra todo para volver a empezar desde cero
+```
 
-### Componentes pendientes de Kristel
+## 4. Accesos
 
-- Generador de datos sintéticos y cuatro fuentes de información.
-- Ingesta mediante NiFi hacia MinIO.
-- Procesamiento de calidad con al menos seis reglas.
-- Generación de datos curated en Parquet y registros rejected.
-- ETL definitivo desde curated hacia el Data Warehouse.
-- DAG de Airflow con cuatro tareas.
-- Docker Compose integrado e instrucciones de ejecución desde cero.
+| Servicio | URL | Usuario | Clave |
+|---|---|---|---|
+| Metabase (dashboard) | http://localhost:3000 | `admin@aerolinea.local` | `Metabase2026!` |
+| Airflow | http://localhost:8088 | `admin` | `admin123` |
+| NiFi | https://localhost:8443/nifi (certificado autofirmado) | `admin` | `Admin123456789` |
+| Consola de MinIO | http://localhost:9001 | `minioadmin` | `minio123456` |
+| PostgreSQL | `localhost:5433` (bases `aerolinea_oltp`, `aerolinea_dw`) | `aerolinea` | `aerolinea123` |
+| MongoDB | `localhost:27018` | `admin` | `MongoAdmin2026` |
+| Kafka | `localhost:9092` (tópico `vuelos.eventos`) | — | — |
 
-### Pendientes de integración conjunta
+Las claves se pueden cambiar en `.env`. Los **usuarios de servicio** con mínimo privilegio (`usr_nifi`, `usr_airflow`, `usr_metabase`, `usr_analista`, `usr_respaldo`, `nifi-ingesta`, `etl-airflow`, `analista-lago`…) están descritos en `.env.example` y en `seguridad/clasificacion_datos.md`.
 
-- Validar el Data Warehouse con los datos definitivos.
-- Adaptar el dashboard a las fuentes integradas.
-- Comprobar la ejecución completa desde cero.
-- Consolidar el informe técnico y preparar la demostración.
+En Metabase, el dashboard está en **Colección "Aerolínea Regional" → "Operaciones y decisiones — Aerolínea Regional"**.
 
-Los componentes de Lary se probaron de forma independiente con datos sintéticos. Estas pruebas no sustituyen la validación completa de la plataforma integrada.
+## 5. Semilla del grupo y datos
 
+Los datos son **sintéticos y deterministas**. El histórico va del 1 de enero al 30 de abril de 2026:
 
-## Documentación final
+- 1 644 vuelos;
+- 30 782 reservas;
+- 725 reportes meteorológicos;
+- 7 510 eventos.
 
-La entrega final incorporará las instrucciones completas para levantar el entorno integrado, las evidencias de ejecución, el informe técnico, la hoja de decisiones y los materiales de demostración.
+Se generan con la semilla del grupo:
 
-## Data Warehouse y OLAP
+```
+semilla = (suma de los carnés de los integrantes, como enteros) mod 10 000
+```
 
-Se implementó un esquema estrella en PostgreSQL dentro del esquema `dw`.
+Semilla actual: **3205** (`SEMILLA_BASE` en `fuentes/generador/modelo.py`). Para recalcularla con los carnés y regenerar el histórico:
 
-Componentes:
-- `dim_fecha`: dimensión temporal.
-- `dim_ruta`: origen y destino.
-- `dim_aeronave`: aeronave y capacidad.
-- `dim_clima`: condiciones meteorológicas.
-- `fact_vuelos`: tabla de hechos con las medidas operativas.
+```bash
+export CARNES_GRUPO="carné1,carné2,carné3,carné4"
+docker run --rm -v "$PWD":/p -w /p -e CARNES_GRUPO python:3.11-slim python fuentes/generador/generar_datos.py
+docker compose down -v && docker compose up -d --build
+```
 
-Archivos:
-- `data_warehouse/sql/01_esquema_estrella.sql`: creación de tablas e índices.
-- `data_warehouse/sql/02_carga_pruebas.sql`: carga de datos sintéticos.
-- `data_warehouse/sql/03_cubo_olap.sql`: consultas ROLLUP, CUBE y vista materializada.
-- `data_warehouse/sql/04_ajuste_operaciones.sql`: migración del esquema anterior para incorporar identificador operativo y hora de salida.
-- `data_warehouse/CONTRATO_DATOS.md`: especificación para la integración del ETL.
+El generador también **inyecta anomalías con conteos conocidos** (`fuentes/generador/resumen_generacion.json`) para verificar que las reglas de calidad detectan exactamente lo que se sembró.
 
-Validaciones realizadas:
-- 1000 vuelos cargados correctamente.
-- Carga de prueba idempotente.
-- Cuadre de 56835 pasajeros y 25985 minutos de retraso.
-- ROLLUP y CUBE ejecutados.
-- Vista materializada creada y validada.
+Después del histórico, el contenedor `productor` **simula la operación en vivo** desde el 1 de mayo de 2026. Cada 20 segundos:
 
-La carga desde curated y la integración con Airflow siguen pendientes.
+1. publica el clima del día (CSV);
+2. programa un vuelo en PostgreSQL;
+3. crea sus reservas en MongoDB;
+4. emite sus eventos a Kafka (con un 3 % de duplicados);
+5. cierra el vuelo.
+
+Gracias a esto, la ingesta incremental y los micro-lotes se pueden ver funcionando durante la demostración.
+
+## 6. Estructura del repositorio y correspondencia con el enunciado
+
+| Requisito | Dónde está | Evidencia o documento |
+|---|---|---|
+| Fuentes: PostgreSQL (5 tablas relacionadas), MongoDB, archivo, Kafka | `fuentes/`, `streaming/productor.py` | `fuentes/generador/resumen_generacion.json` |
+| Ingesta NiFi a raw (rutas por fuente y fecha, incremental, micro-lotes) | `nifi/flujo_aerolinea.json`, `nifi/construir_flujo.py`, `init/nifi/` | `evidencias/` |
+| Calidad: 26 reglas; curated en Parquet particionado; rejected con motivos; reporte; idempotente | `calidad/calidad.py` | [`calidad/REGLAS_CALIDAD.md`](calidad/REGLAS_CALIDAD.md) |
+| Modelo estrella, claves sustitutas, grano, carga idempotente validada | `data_warehouse/` | [`data_warehouse/MODELO_DIMENSIONAL.md`](data_warehouse/MODELO_DIMENSIONAL.md) |
+| DAG de Airflow (7 tareas: dimensiones, hechos, validación, cubo…) | `airflow/dags/aerolinea_dag.py` | `evidencias/` |
+| OLAP: ROLLUP, CUBE, GROUPING SETS, vista materializada | `data_warehouse/sql/02_cubo_olap.sql`, `03_consultas_olap.sql` | Sección 7 de este README |
+| Metabase: 15 tarjetas (8 gráficos, 2 tablas y 5 indicadores) y 3 filtros | `dashboard/configurar_metabase.py`, `dashboard/exportacion/` | [`dashboard/hoja_decisiones.md`](dashboard/hoja_decisiones.md) |
+| Matriz de selección de SGBD con mediciones propias | `seleccion_sgbd/benchmark/` | [`seleccion_sgbd/matriz_seleccion.md`](seleccion_sgbd/matriz_seleccion.md) |
+| Seguridad: roles, enmascarado, clasificación, Ley 8968 | `seguridad/postgresql/`, `seguridad/mongodb/`, `init/minio/` | [`clasificacion_datos.md`](seguridad/clasificacion_datos.md), [`resultados_pruebas_seguridad.md`](seguridad/resultados_pruebas_seguridad.md) |
+| Respaldo y restauración con checksum; retención | `seguridad/respaldos/` | [`politica_retencion.md`](seguridad/politica_retencion.md), [`resultados_respaldos.md`](seguridad/resultados_respaldos.md) |
+| Informe técnico (PDF) | `informes/Informe_Tecnico_Grupo5.pdf` | Fuente HTML en `informes/fuente/`; diagramas en `informes/img/` |
+
+## 7. Comandos de demostración
+
+```bash
+# Ingesta incremental: aparecen archivos nuevos en raw cada 30 s
+docker compose exec minio sh -c 'mc alias set l http://localhost:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null; mc ls -r l/raw/postgresql/vuelos/ | tail'
+
+# Lanzar el pipeline a mano y ver el cuadre curated vs DW
+docker compose exec airflow airflow dags trigger aerolinea_pipeline
+docker compose exec postgres psql -U aerolinea -d aerolinea_dw -c \
+  "SELECT indicador, valor_curated, valor_dw, cuadra FROM dw.control_cargas ORDER BY id DESC LIMIT 9"
+
+# Consultas OLAP (ROLLUP, CUBE, GROUPING SETS, slice del cubo, aditividad)
+docker compose exec postgres psql -U aerolinea -d aerolinea_dw -f /proyecto/data_warehouse/sql/03_consultas_olap.sql
+
+# Mínimo privilegio y enmascarado (30 pruebas permitido/denegado)
+docker compose --profile pruebas run --rm pruebas-seguridad
+
+# Respaldo y restauración verificada con SHA-256
+docker compose --profile respaldo run --rm respaldo respaldar
+docker compose --profile respaldo run --rm respaldo restaurar
+
+# Mediciones propias para la matriz de SGBD (≈ 1 min)
+docker compose --profile benchmark run --rm benchmark
+```
+
+## 8. Solución de problemas
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| `nifi` tarda en quedar `healthy` | NiFi 2 necesita de 1 a 2 minutos para arrancar | Esperar; `docker compose logs -f nifi-init` muestra el avance |
+| Error de puerto en uso | Otro servicio local en 5433, 3000… | Liberar el puerto o cambiar el mapeo en `docker-compose.yml` |
+| NiFi responde "Invalid SNI" | Un certificado viejo en el volumen `nifi_conf` de una instalación anterior | `docker compose down -v` y volver a levantar |
+| El dashboard aparece vacío | El DAG todavía no ha corrido | Esperar la primera ejecución (unos 2 minutos) o lanzarla a mano (sección 7) |
